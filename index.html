@@ -51,12 +51,25 @@
         </div>
         <div class="row last">
           <div class="books"></div>
-          <img class="postcard" src="assets/art/rabat.webp" alt="">
           <button class="envelope" data-book="contact">
             <img src="assets/art/letter.webp" alt="">
             <span>Contact me</span>
           </button>
           <div class="plank" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="wall-notes">
+          <figure class="wall-postcard">
+            <img src="assets/art/rabat.webp" alt="">
+            <figcaption dir="auto">Greetings from Rabat</figcaption>
+          </figure>
+          <button class="wall-portrait" data-book="about">
+            <img src="assets/work/mohammed.webp" alt="">
+            <span dir="auto">Hi, I’m Mohammed!</span>
+          </button>
+          <button class="wall-study" data-book="education">
+            <img src="assets/art/cover-study.webp" alt="">
+            <span dir="auto">Big Data &amp; AI at EST Salé</span>
+          </button>
         </div>
       </div>
     </main>
@@ -78,7 +91,10 @@
     <dialog aria-labelledby="book-name">
       <div class="binding">
         <div class="toolbar">
-          <h2 id="book-name"></h2>
+          <div class="reader-heading">
+            <button type="button" class="round project-index" hidden><svg aria-hidden="true"><use href="assets/art/icons.svg#ChevronLeft"/></svg><span>All projects</span></button>
+            <h2 id="book-name"></h2>
+          </div>
           <button class="round close" autofocus><svg aria-hidden="true"><use href="assets/art/icons.svg#X"/></svg></button>
         </div>
         <article aria-live="polite" aria-atomic="true"></article>

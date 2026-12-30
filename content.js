@@ -44,6 +44,8 @@ export function pages() {
     projects: [
       {
         image: "work/indicators.webp",
+        cover: "indicators",
+        category: t("Data dashboards", "Tableaux de bord", "لوحات البيانات"),
         title: t("Industrial Indicators", "Indicateurs industriels", "المؤشرات الصناعية"),
         text: t(
           "How does inflation in Qatar compare with the UAE? On AIDSMO’s industrial indicators platform, researchers can compare countries, explore charts and ask follow-up questions in Arabic.",
@@ -54,6 +56,12 @@ export function pages() {
       },
       {
         image: "work/minerals.webp",
+        cover: "minerals",
+        category: t("Maps & markets", "Cartes et marchés", "الخرائط والأسواق"),
+        detail: {
+          image: "work/minerals-prices.webp",
+          label: t("Price charts", "Cours des minéraux", "رسوم الأسعار")
+        },
         title: t("Future Minerals", "Minéraux d’avenir", "معادن المستقبل"),
         text: t(
           "The Arab Platform for Future Minerals combines a regional map with price charts. Investors can locate a resource and check how its market price has changed.",
@@ -64,6 +72,12 @@ export function pages() {
       },
       {
         image: "work/library.webp",
+        cover: "library",
+        category: t("Search & discovery", "Recherche documentaire", "البحث والاكتشاف"),
+        detail: {
+          image: "work/library-catalogue.webp",
+          label: t("Catalogue", "Catalogue", "الفهرس")
+        },
         title: t("Smart Digital Library", "Bibliothèque numérique", "المكتبة الرقمية الذكية"),
         text: t(
           "A searchable collection of AIDSMO publications. Readers can browse by subject or jump straight to a specific study on industry, mining or standards.",
@@ -74,6 +88,12 @@ export function pages() {
       },
       {
         image: "work/aimtci.webp",
+        cover: "training",
+        category: t("Training & education", "Formation", "التدريب والتعليم"),
+        detail: {
+          image: "work/aimtci-courses.webp",
+          label: t("Course listings", "Liste des cours", "قائمة الدورات")
+        },
         title: t("AIMTCI Training Portal", "Formations AIMTCI", "بوابة تدريب AIMTCI"),
         text: t(
           "A catalogue of courses, diplomas and expert profiles for the Arab Institute for Industrial and Mining Training and Consulting.",
@@ -84,6 +104,8 @@ export function pages() {
       },
       {
         image: "work/balegh.webp",
+        cover: "balegh",
+        category: t("Civic technology", "Technologie citoyenne", "التقنية المدنية"),
         title: t("Balegh", "Balegh", "بلّغ"),
         text: t(
           "I built a map for residents across Morocco to report a damaged road or a broken streetlight. Neighbors discuss the issue and verify it with two independent confirmations.",

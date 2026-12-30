@@ -228,20 +228,12 @@ h1 span::after {
   filter: drop-shadow(.16cqw .38cqw .12cqw #6e361945);
 }
 .plant { left: 1%; width: 14.6%; transform-origin: 50% 100%; }
-.robot { width: 8%; left: 14%; animation: hello 6s ease-in-out infinite; }
+.robot { width: 7.7%; left: 13%; animation: hello 6s ease-in-out infinite; }
 .robot:hover { animation-play-state: paused; scale: 1.09; }
 .robot, .envelope { transition: scale .25s; }
-.postcard {
-  position: absolute;
-  width: 15%;
-  top: 5%;
-  right: 2.7%;
-  rotate: 7deg;
-  filter: drop-shadow(.12cqw .25cqw .15cqw #61381739);
-}
 .envelope {
-  width: 17%;
-  right: 3.6%;
+  width: 14%;
+  right: 1.6%;
   rotate: -9deg;
   transform-origin: left bottom;
 }
@@ -252,6 +244,79 @@ h1 span::after {
   font: 700 2cqw/1.1 Caveat, cursive;
 }
 .envelope:hover { scale: 1.06; }
+.wall-notes {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr 1.04fr;
+  justify-items: center;
+  gap: .5cqw;
+  position: absolute;
+  top: -5.5cqw;
+  right: .35%;
+  width: 22%;
+  z-index: 2;
+}
+.wall-notes > * {
+  position: relative;
+  margin: 0;
+  color: var(--ink);
+  border: 1px solid #977954;
+  box-shadow: 1px 3px 7px #5c361933;
+  line-height: 1;
+}
+.wall-notes :is(span,figcaption) {
+  display: block;
+  padding: .35em .16em .25em;
+  font: 700 clamp(14px, 1.56cqw, 23px)/1 Caveat, cursive;
+  text-wrap: balance;
+}
+.wall-notes :is(span,figcaption):lang(ar) { font: 750 clamp(11px, 1.17cqw, 17px)/1.25 system-ui, sans-serif; }
+.wall-portrait {
+  grid-area: 1 / 1;
+  width: 72%;
+  padding: .4cqw;
+  background: #fffdf3;
+  rotate: -9deg;
+}
+.wall-portrait img {
+  height: 6.1cqw;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 6%;
+  background: #bfe4d6;
+  border: 1px solid #738f81;
+}
+.wall-study {
+  grid-area: 1 / 2;
+  width: 95%;
+  padding: .55cqw .55cqw .65cqw;
+  background: #ffe49b;
+  rotate: 9deg;
+}
+.wall-study img { width: 62%; margin: auto; mix-blend-mode: multiply; }
+.wall-notes button { transition: transform .22s ease; }
+.wall-notes button:is(:hover,:focus-visible) { transform: translateY(-4px); z-index: 2; }
+.wall-notes button::before {
+  content: "";
+  position: absolute;
+  left: 28%;
+  top: -.65cqw;
+  height: 1.35cqw;
+  width: 45%;
+  background: #edc787dc;
+  clip-path: polygon(0 2%, 95% 0, 97% 28%, 94% 62%, 100% 98%, 4% 100%, 0 67%, 3% 30%);
+  rotate: -4deg;
+}
+.wall-postcard {
+  grid-area: 2 / 1 / 3 / 3;
+  width: 89%;
+  rotate: -4deg;
+  transform: translateY(-3cqw);
+  padding: .5cqw .5cqw .3cqw;
+  background: #fff9e7;
+}
+.wall-postcard img { width: 100%; aspect-ratio: 1.85; object-fit: cover; object-position: center 64%; }
+.wall-postcard figcaption { padding-block-end: .16em; }
 .hint {
   position: absolute;
   width: 18%;
@@ -272,9 +337,9 @@ h1 span::after {
   --u: 1cqw;
   display: flex;
   align-items: flex-end;
-  left: 22.9%;
+  left: 20.9%;
 }
-.last .books { left: 53.9%; }
+.last .books { left: 51.9%; }
 [data-book="about"] { --w: 7.3; --h: 26.3; --cover: #86dbac; }
 [data-book="projects"] { --w: 8.2; --h: 30.1; --cover: #ff8879; }
 [data-book="data"] { --w: 7.6; --h: 28.6; --cover: #82caff; }
@@ -392,8 +457,24 @@ h1 span::after {
   .robot { width: 15%; left: 83%; }
   .hint { top: 12%; font-size: 5cqw; width: 21%; left: 0; }
   .hint svg { width: 65%; margin-left: 26%; }
-  .postcard { width: 27%; top: 4%; right: 8%; }
-  .envelope { width: 30%; right: 9%; }
+  .wall-notes {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    grid-template-columns: 1fr 2.35fr 1.1fr;
+    align-items: center;
+    gap: 1.5cqw;
+    margin-block: 7cqw 4cqw;
+    padding-inline: 2cqw;
+  }
+  .wall-postcard { grid-area: 1 / 2; width: 97%; padding: 1.1cqw; rotate: -3deg; transform: none; }
+  .wall-portrait { width: 98%; padding: 1cqw; }
+  .wall-portrait img { height: 18cqw; }
+  .wall-study { grid-area: 1 / 3; padding: 1.2cqw; }
+  .wall-notes :is(span,figcaption) { font-size: clamp(13px, 4cqw, 21px); }
+  .wall-notes :is(span,figcaption):lang(ar) { font-size: clamp(11px, 3cqw, 16px); }
+  .wall-notes button::before { top: -1.35cqw; height: 2.7cqw; }
+  .envelope { width: 34%; right: 7%; }
   .envelope span { font-size: 3.7cqw; }
 }
 @media (max-width: 480px) {
