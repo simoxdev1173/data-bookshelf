@@ -1,0 +1,134 @@
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(1000px, 93vw);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  color: inherit;
+  background: transparent;
+  overflow: visible;
+}
+dialog::backdrop {
+  background: #49301d61;
+  backdrop-filter: blur(6px);
+}
+.binding {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  max-height: 89dvh;
+  background: linear-gradient(to right, #fff9e8, #fffdf5 46%, #f5ead2 49.7%, #c4ac87 50%, #f1e5cd 50.4%, #fffdf5 54%, #fff9e8);
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px var(--ink), 0 6px #f8ecd6, 0 7px #967a59, 0 10px #f8ecd6,
+    0 12px var(--ink), 0 6px 0 11px var(--cover), 0 6px 0 13px var(--ink), 3px 32px 55px #50361666;
+}
+dialog[open] .binding { animation: open-book .42s cubic-bezier(.2,.8,.25,1) both; }
+@keyframes open-book {
+  from { transform: translate(var(--from-x), var(--from-y)) perspective(950px) rotateY(70deg) scale(.42); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.toolbar, .pager {
+  display: flex;
+  align-items: center;
+  padding: 20px 28px;
+  gap: 22px;
+}
+.toolbar { justify-content: space-between; }
+.toolbar h2 {
+  font-size: 19px;
+  font-weight: 850;
+  border-bottom: 5px solid var(--cover);
+}
+.pager { justify-content: center; padding-top: 0; }
+.pager[hidden] { display: none; }
+.pager span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  background: var(--paper);
+  border: 1px solid #bca487;
+  border-radius: 4px;
+  padding: 4px 12px;
+}
+.pager:dir(rtl) svg { transform: scaleX(-1); }
+article {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-items: center;
+  min-height: 0;
+  padding: 15px 0 52px;
+}
+.visual, .copy { padding: 0 8%; }
+.visual {
+  display: grid;
+  min-height: min(330px, 38vh);
+  place-items: center;
+}
+.visual > img, .visual video { max-height: 43vh; object-fit: contain; }
+.visual > svg { width: 55%; height: auto; stroke-width: 1.4; }
+.visual .logo { width: min(50%, 164px); background: white; padding: 10px; border-radius: 12px; }
+dialog:is([data-open="projects"],[data-open="experience"]) img[src*="work/"], video {
+  max-width: 100%;
+  border-radius: 7px;
+  border: var(--outline);
+  box-shadow: 3px 5px var(--cover);
+}
+dialog[data-open="about"] img {
+  background: linear-gradient(transparent 18%,var(--cover) 18%);
+  border-radius: 42%;
+}
+.copy strong { display: inline-block; margin-bottom: 15px; }
+.copy h3 {
+  font: 400 clamp(28px, 2.85vw, 40px)/1.18 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.copy h3:lang(ar) { font-family: sans-serif; font-weight: 800; letter-spacing: 0; }
+.copy p { margin-top: 16px; line-height: 1.68; font-weight: 500; }
+.copy ul { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; list-style: none; }
+.copy li { border-bottom: 3px solid var(--cover); font-weight: 700; }
+.email { display: block; text-decoration: underline; overflow-wrap: anywhere; margin-top: 14px; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 15px;
+  margin-top: 20px;
+  gap: 8px;
+  background: var(--cover);
+  border-radius: 25px;
+  border: var(--outline);
+  box-shadow: 0 3px var(--ink);
+  min-height: 46px;
+  font-weight: 800;
+}
+.action:hover { background: var(--gold); }
+.experiment { width: 100%; text-align: center; }
+.plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: white;
+  background-image: radial-gradient(#bbd6e5 1px, transparent 1px);
+  background-size: 14px 14px;
+  cursor: crosshair;
+  border: var(--outline);
+  border-radius: 12px;
+}
+.experiment label { display: flex; gap: 1em; align-items: center; margin-block: .25em; }
+.experiment input { flex: 1; min-width: 0; height: 44px; accent-color: #2454b2; cursor: pointer; }
+output { font-weight: 800; }
+@media (max-width: 740px) {
+  dialog { width: 88vw; }
+  .binding { background: #fffbef; max-height: 88dvh; }
+  .toolbar, .pager { padding: 12px 16px 16px; }
+  article { display: block; padding: 8px 0 28px; }
+  .visual, .copy { padding: 0 6%; min-height: auto; }
+  .visual { margin-bottom: 20px; }
+  .visual > img, .visual > svg { max-height: 25vh; }
+  .copy h3 { font-size: 26px; }
+  .copy p { margin-top: 10px; }
+  .plot { max-width: 336px; margin: auto; }
+}

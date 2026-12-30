@@ -1,0 +1,198 @@
+export const language = document.querySelector("select");
+try {
+  const saved = localStorage.getItem("language");
+  if (["fr", "ar"].includes(saved)) language.value = saved;
+} catch {
+  // The shelf also works when embedded with storage disabled.
+}
+
+export function t(en, fr, ar) {
+  return { en, fr, ar }[language.value];
+}
+
+export const books = [
+  { id: "about", icon: "Smile", title: ["About Me", "À propos", "من أنا"] },
+  { id: "projects", icon: "FolderOpen", title: ["Projects", "Projets", "المشاريع"] },
+  { id: "data", icon: "ChartNoAxesCombined", title: ["Data Science", "Data Science", "علم البيانات"] },
+  { id: "ai", icon: "BrainCircuit", title: ["AI Lab", "Labo IA", "مختبر الذكاء"] },
+  { id: "experience", icon: "BriefcaseBusiness", title: ["Experience", "Expérience", "الخبرة"] },
+  { id: "skills", icon: "CodeXml", title: ["Skills", "Outils", "المهارات"] },
+  { id: "education", icon: "GraduationCap", title: ["Education", "Formation", "الدراسة"] }
+];
+
+export const email = "mohammedelattar4work@hotmail.com";
+export const github = "https://github.com/simoxdev1173";
+
+export function pages() {
+  return {
+    about: [{
+      image: "work/mohammed.webp",
+      title: t("Hi, I’m Mohammed!", "Bonjour, moi c’est Mohammed !", "مرحباً، أنا محمد!"),
+      text: t(
+        "I’m a full-stack developer based in Rabat, Morocco. At AIDSMO I build dashboards and Arabic AI assistants that help people explore industrial data.",
+        "Je suis développeur full-stack à Rabat. À l’AIDSMO, je développe des tableaux de bord et des assistants IA en arabe pour explorer les données industrielles.",
+        "أنا مطوّر ويب متكامل من الرباط. أطوّر في المنظمة العربية للتنمية الصناعية والتقييس والتعدين لوحات بيانات ومساعدات ذكية بالعربية لاستكشاف المؤشرات الصناعية."
+      ),
+      note: t(
+        "I’m studying Big Data and Artificial Intelligence at EST Salé. Outside work, I built Balegh to help neighbors report local issues.",
+        "Je prépare un bachelor en Big Data et intelligence artificielle à l’EST de Salé. J’ai aussi créé Balegh pour signaler les problèmes de quartier.",
+        "أدرس البيانات الضخمة والذكاء الاصطناعي في المدرسة العليا للتكنولوجيا بسلا. وطورت مشروع بلّغ لمساعدة السكان على الإبلاغ عن مشاكل أحيائهم."
+      ),
+      link: "assets/cv.pdf",
+      action: t("View CV (PDF, FR)", "Voir le CV (PDF)", "عرض السيرة بالفرنسية")
+    }],
+    projects: [
+      {
+        image: "work/indicators.webp",
+        title: t("Industrial Indicators", "Indicateurs industriels", "المؤشرات الصناعية"),
+        text: t(
+          "How does inflation in Qatar compare with the UAE? On AIDSMO’s industrial indicators platform, researchers can compare countries, explore charts and ask follow-up questions in Arabic.",
+          "Comment se compare l’inflation au Qatar et aux Émirats ? La plateforme de l’AIDSMO permet de comparer les pays, d’explorer les graphiques et de poser des questions en arabe.",
+          "كيف يقارن التضخم في قطر بنظيره في الإمارات؟ تمكّن المنصة الباحثين من مقارنة الدول وقراءة الرسوم البيانية وطرح أسئلة إضافية بالعربية."
+        ),
+        link: "https://aiip.aidsmo.org/ar"
+      },
+      {
+        image: "work/minerals.webp",
+        title: t("Future Minerals", "Minéraux d’avenir", "معادن المستقبل"),
+        text: t(
+          "The Arab Platform for Future Minerals combines a regional map with price charts. Investors can locate a resource and check how its market price has changed.",
+          "La plateforme arabe des minéraux d’avenir associe une carte régionale à des graphiques de prix pour localiser les ressources et suivre les cours.",
+          "تجمع المنصة العربية لمعادن المستقبل بين خريطة إقليمية ورسوم بيانية لتحديد مواقع الموارد ومتابعة تغيّر أسعارها."
+        ),
+        link: "https://arabpfm.org/ar/home"
+      },
+      {
+        image: "work/library.webp",
+        title: t("Smart Digital Library", "Bibliothèque numérique", "المكتبة الرقمية الذكية"),
+        text: t(
+          "A searchable collection of AIDSMO publications. Readers can browse by subject or jump straight to a specific study on industry, mining or standards.",
+          "Une bibliothèque des publications de l’AIDSMO. Le lecteur peut parcourir les thèmes ou rechercher une étude sur l’industrie, les mines ou la normalisation.",
+          "مكتبة لمنشورات المنظمة تتيح تصفح المواضيع والبحث عن دراسات محددة في الصناعة والتعدين والتقييس."
+        ),
+        link: "https://library-aidsmo.duckdns.org/"
+      },
+      {
+        image: "work/aimtci.webp",
+        title: t("AIMTCI Training Portal", "Formations AIMTCI", "بوابة تدريب AIMTCI"),
+        text: t(
+          "A catalogue of courses, diplomas and expert profiles for the Arab Institute for Industrial and Mining Training and Consulting.",
+          "Le catalogue des cours, diplômes et profils d’experts de l’Institut arabe pour la formation et le conseil dans l’industrie et les mines.",
+          "دليل للدورات والدبلومات والخبراء في المعهد العربي للتدريب والاستشارات الصناعية والتعدينية."
+        ),
+        link: "https://beta.aimtci-aidsmo.org/ar"
+      },
+      {
+        image: "work/balegh.webp",
+        title: t("Balegh", "Balegh", "بلّغ"),
+        text: t(
+          "I built a map for residents across Morocco to report a damaged road or a broken streetlight. Neighbors discuss the issue and verify it with two independent confirmations.",
+          "J’ai créé une carte du Maroc pour signaler un problème de voirie ou d’éclairage. Les voisins en discutent et le valident avec deux confirmations indépendantes.",
+          "أنشأت خريطة للمغرب للإبلاغ عن مشاكل الطرق والإنارة. يناقش السكان البلاغ ويُعتمد بعد تأكيدين مستقلين من الجيران."
+        ),
+        link: github + "/balegh",
+        action: t("View on GitHub", "Voir sur GitHub", "عرض على GitHub")
+      }
+    ],
+    data: [{
+      title: t("Who’s closest?", "Qui est le plus proche ?", "من الأقرب؟"),
+      text: t(
+        "The k-nearest neighbors algorithm classifies a new point by asking its closest neighbors to vote. Here, the two groups are circles and squares.",
+        "L’algorithme des k plus proches voisins classe un point en faisant voter ses voisins. Ici, les deux groupes sont les cercles et les carrés.",
+        "تصنّف خوارزمية أقرب الجيران النقطة الجديدة بتصويت أقرب النقاط إليها. المجموعتان هنا هما الدوائر والمربعات."
+      ),
+      note: t(
+        "Tap the plot or use the arrow keys to move the star. Change k to see how the vote shifts.",
+        "Touchez le graphique ou utilisez les flèches pour déplacer l’étoile. Modifiez k pour observer le vote.",
+        "اضغط على الرسم أو استخدم الأسهم لتحريك النجمة. غيّر عدد الجيران لترى كيف يتغيّر التصويت."
+      )
+    }],
+    ai: [
+      {
+        video: "demo-1",
+        title: t("Comparing inflation", "Comparer l’inflation", "مقارنة التضخم"),
+        text: t(
+          "Watch the Industrial Indicators assistant compare inflation in Qatar, the UAE and Saudi Arabia, then explain the chart in Arabic.",
+          "L’assistant des indicateurs industriels compare l’inflation au Qatar, aux Émirats et en Arabie saoudite, puis explique le graphique en arabe.",
+          "شاهد مساعد المؤشرات الصناعية يقارن التضخم في قطر والإمارات والسعودية ثم يشرح الرسم البياني بالعربية."
+        )
+      },
+      {
+        video: "demo-2",
+        title: t("The Arab Halal Mark", "La marque Halal arabe", "علامة حلال العربية"),
+        text: t(
+          "What does the Arab Halal Mark mean? The second assistant explains how licensing and certification work in response to a question in Arabic.",
+          "Que signifie la marque Halal arabe ? Le deuxième assistant explique en arabe les démarches de licence et de certification.",
+          "ماذا تعني علامة حلال العربية؟ يجيب المساعد الثاني بالعربية ويشرح إجراءات الترخيص وإصدار الشهادات."
+        )
+      }
+    ],
+    experience: [
+      {
+        image: "work/library-search.webp",
+        title: "AIDSMO",
+        date: t("Oct 2025 – Present", "Oct. 2025 – Aujourd’hui", "أكتوبر ٢٠٢٥ – الآن"),
+        text: t(
+          "As a full-stack web developer in Rabat, I build and maintain institutional sites and data platforms. I also manage Linux servers and troubleshoot live services.",
+          "Développeur full-stack à Rabat, je développe et maintiens des sites institutionnels et des plateformes de données. J’administre aussi des serveurs Linux.",
+          "أعمل بالرباط مطوّر ويب متكامل. أنشئ وأصون المواقع المؤسسية ومنصات البيانات وأدير خوادم لينكس وأتابع الخدمات."
+        )
+      },
+      {
+        image: "art/bot.webp",
+        title: "Creative Agent LLC",
+        date: t("Mar – Apr 2025", "Mars – avril 2025", "مارس – أبريل ٢٠٢٥"),
+        text: t(
+          "During a remote full-stack internship, I worked on an AI web app that helps job seekers improve their professional profiles and search for roles.",
+          "Lors de mon stage full-stack à distance, j’ai contribué à une application IA pour améliorer les profils professionnels et trouver des offres d’emploi.",
+          "خلال فترة تدريب عن بُعد في تطوير الويب، شاركت في تطبيق ذكي يساعد الباحثين عن العمل على تحسين ملفاتهم المهنية وإيجاد فرص مناسبة."
+        )
+      }
+    ],
+    skills: [
+      {
+        icon: "CodeXml",
+        title: t("Web development", "Développement web", "تطوير الويب"),
+        tags: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Node.js", "Express", "Laravel"],
+        text: t("I work across the stack, from multilingual interfaces to the APIs behind them.", "Je développe les interfaces multilingues et les API qui les alimentent.", "أطوّر الواجهات متعددة اللغات وواجهات البرمجة التي تدعمها.")
+      },
+      {
+        icon: "ChartNoAxesCombined",
+        title: t("Data & AI", "Données et IA", "البيانات والذكاء الاصطناعي"),
+        tags: ["Python", "FastAPI", "PostgreSQL", "MongoDB", "OpenAI API", "LangChain", "LightRAG", "Docling OCR"],
+        text: t("My toolkit for storing data, extracting text from documents and building assistants that answer questions about it.", "Mes outils pour stocker les données, extraire le texte des documents et créer des assistants qui répondent aux questions.", "أدواتي لتخزين البيانات واستخراج نصوص الوثائق وبناء مساعدات تجيب عن الأسئلة.")
+      }
+    ],
+    education: [
+      {
+        logo: "est-sale",
+        date: "2026 – 2027",
+        title: t("Big Data & AI", "Big Data et IA", "البيانات الضخمة والذكاء الاصطناعي"),
+        text: t("Bachelor’s degree in progress at EST Salé.", "Bachelor en cours à l’École supérieure de technologie de Salé.", "أتابع دراسة البكالوريوس بالمدرسة العليا للتكنولوجيا بسلا.")
+      },
+      {
+        logo: "ofppt",
+        date: "2023 – 2025",
+        title: t("Full-stack development", "Développement full-stack", "تطوير الويب المتكامل"),
+        text: t("Specialized Technician Diploma (Bac+2) · ISTA NTIC Rabat, OFPPT", "Diplôme de technicien spécialisé (Bac+2) · ISTA NTIC Rabat, OFPPT", "دبلوم تقني متخصص · معهد ISTA NTIC بالرباط، OFPPT")
+      },
+      {
+        logo: "flsh-rabat",
+        date: "2021 – 2023",
+        title: t("English studies", "Études anglaises", "الدراسات الإنجليزية"),
+        text: t("Faculty of Letters and Human Sciences · Mohammed V University, Rabat", "Faculté des lettres et des sciences humaines · Université Mohammed V de Rabat", "كلية الآداب والعلوم الإنسانية · جامعة محمد الخامس بالرباط")
+      },
+      {
+        icon: "GraduationCap",
+        date: "2019 – 2021",
+        title: t("Physical sciences", "Sciences physiques", "العلوم الفيزيائية"),
+        text: t("Baccalaureate · Lycée Abi Bakr Errazi", "Baccalauréat · Lycée Abi Bakr Errazi", "بكالوريا · ثانوية أبي بكر الرازي")
+      }
+    ],
+    contact: [{
+      image: "art/rabat.webp",
+      title: t("Get in touch", "Écrivez-moi", "تواصل معي"),
+      text: t("Have a project in mind? Send me a note.", "Un projet en tête ? Envoyez-moi un message.", "لديك فكرة لمشروع؟ راسلني.")
+    }]
+  };
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#fff8e8">
+    <title>Mohammed’s Bookshelf · Mohammed El Attar</title>
+    <meta name="description" content="Open a book to explore Mohammed El Attar’s full-stack projects, data visualizations and AI assistants in Rabat, Morocco.">
+    <link rel="icon" href="assets/art/book.svg">
+    <link rel="preload" as="font" type="font/ttf" href="assets/fonts/young-serif.ttf" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm.woff2" crossorigin>
+    <link rel="stylesheet" href="shelf.css">
+    <link rel="stylesheet" href="reader.css">
+    <script type="module" src="shelf.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="assets/art/book.svg" alt="" width="43" height="40"><span>Mohammed El Attar</span></div>
+      <div class="tools">
+        <label class="language">
+          <svg aria-hidden="true"><use href="assets/art/icons.svg#Globe"/></svg>
+          <select aria-label="Language / Langue / اللغة">
+            <option lang="en" value="en">EN</option>
+            <option lang="fr" value="fr">FR</option>
+            <option lang="ar" value="ar">عربي</option>
+          </select>
+          <svg aria-hidden="true"><use href="assets/art/icons.svg#ChevronDown"/></svg>
+        </label>
+        <a class="download" href="assets/cv.pdf" download="Mohammed-El-Attar-CV.pdf">
+          <svg aria-hidden="true"><use href="assets/art/icons.svg#Download"/></svg><span>Download CV</span>
+        </a>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Mohammed’s <span>Bookshelf</span></h1>
+        <p>Full-stack developer · Big Data &amp; AI</p>
+      </div>
+      <div class="scene" dir="ltr">
+        <div class="row first">
+          <div class="hint" aria-hidden="true">
+            <span>Pick a book!</span>
+            <svg viewBox="0 0 96 64">
+              <path d="M3 7Q9 42 36 39C74 34 52 7 40 29S65 64 91 40M71 42Q82 43 92 39L87 57"/>
+            </svg>
+          </div>
+          <div class="plant"><img src="assets/art/plant.webp" alt=""></div>
+          <button class="robot" data-book="ai" aria-label="AI Lab"><img src="assets/art/bot.webp" alt=""></button>
+          <div class="books"></div>
+          <div class="plank" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="row last">
+          <div class="books"></div>
+          <img class="postcard" src="assets/art/rabat.webp" alt="">
+          <button class="envelope" data-book="contact">
+            <img src="assets/art/letter.webp" alt="">
+            <span>Contact me</span>
+          </button>
+          <div class="plank" aria-hidden="true"><i></i><i></i></div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="place">
+        <svg aria-hidden="true"><use href="assets/art/icons.svg#MapPin"/></svg>
+        <span>Rabat, Morocco</span>
+        <time dir="ltr"></time>
+      </div>
+      <div class="tools">
+        <a class="round" aria-label="GitHub" href="https://github.com/simoxdev1173">
+          <svg aria-hidden="true"><use href="assets/art/icons.svg#Github"/></svg>
+        </a>
+        <button class="round sound" aria-label="Sound" aria-pressed="false">
+          <svg aria-hidden="true"><use href="assets/art/icons.svg#VolumeX"/></svg>
+        </button>
+      </div>
+    </footer>
+    <dialog aria-labelledby="book-name">
+      <div class="binding">
+        <div class="toolbar">
+          <h2 id="book-name"></h2>
+          <button class="round close" autofocus><svg aria-hidden="true"><use href="assets/art/icons.svg#X"/></svg></button>
+        </div>
+        <article aria-live="polite" aria-atomic="true"></article>
+        <div class="pager">
+          <button class="round prev"><svg aria-hidden="true"><use href="assets/art/icons.svg#ChevronLeft"/></svg></button>
+          <span dir="ltr"></span>
+          <button class="round next"><svg aria-hidden="true"><use href="assets/art/icons.svg#ChevronRight"/></svg></button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
