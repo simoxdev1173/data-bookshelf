@@ -70,9 +70,13 @@ function renderShelf() {
   find(".robot").setAttribute("aria-label", find(".book[data-book=ai]").textContent.trim());
   for (const trigger of document.querySelectorAll("[data-book]")) {
     trigger.setAttribute("aria-haspopup", "dialog");
-    trigger.addEventListener("click", () => openBook(trigger));
   }
 }
+
+find(".scene").addEventListener("click", event => {
+  const trigger = event.target.closest("button[data-book]");
+  if (trigger) openBook(trigger);
+});
 
 function illustration(page) {
   if (page.video) return `<video controls playsinline preload="none" poster="assets/work/${page.video}.webp"
