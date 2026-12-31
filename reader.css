@@ -218,7 +218,7 @@ dialog[data-open="about"] img {
   overflow-wrap: anywhere;
 }
 .copy h3:lang(ar) { font-family: sans-serif; font-weight: 800; letter-spacing: 0; }
-.copy h3[tabindex="-1"]:focus { outline: none; }
+article:focus-visible { outline-offset: -3px; }
 .copy p { margin-top: 16px; line-height: 1.68; font-weight: 500; }
 .copy ul { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; list-style: none; }
 .copy li { border-bottom: 3px solid var(--cover); font-weight: 700; }

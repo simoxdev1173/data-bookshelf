@@ -94,6 +94,7 @@ function illustration(page) {
 
 function renderProjectCollection(focusIndex) {
   pageIndex = -1;
+  spread.removeAttribute("aria-label");
   dialog.dataset.view = "collection";
   delete dialog.dataset.cover;
   projectIndex.hidden = true;
@@ -115,7 +116,7 @@ function renderProjectCollection(focusIndex) {
     cover.addEventListener("click", () => {
       pageIndex = Number(cover.dataset.page);
       renderPage();
-      find(".copy h3").focus({ preventScroll: true });
+      spread.focus({ preventScroll: true });
       chime(659);
     });
   }
@@ -158,6 +159,7 @@ function projectPhotos(page) {
 
 function renderPage() {
   const page = chapter[pageIndex];
+  spread.setAttribute("aria-label", page.title);
   const id = dialog.dataset.open;
   const project = id === "projects";
   dialog.dataset.view = project ? "project" : "reading";
@@ -170,7 +172,7 @@ function renderPage() {
     <div class="copy">
       ${page.date ? `<strong dir="auto">${page.date}</strong>` : ""}
       ${project ? `<p class="project-category">${page.category}</p>` : ""}
-      <h3${project ? ' tabindex="-1"' : ""}>${page.title}</h3>
+      <h3>${page.title}</h3>
       <p>${page.text}</p>
       ${page.note ? `<p>${page.note}</p>` : ""}
       ${page.tags ? `<ul dir="ltr">${page.tags.map(tag => `<li>${tag}</li>`).join("")}</ul>` : ""}
