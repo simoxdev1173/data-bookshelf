@@ -24,6 +24,7 @@ export const email = "mohammedelattar4work@hotmail.com";
 export const github = "https://github.com/simoxdev1173";
 
 export function pages() {
+  const overview = t("Overview", "Aperçu", "نظرة عامة");
   return {
     about: [{
       image: "work/mohammed.webp",
@@ -43,13 +44,37 @@ export function pages() {
     }],
     projects: [
       {
-        image: "work/indicators.webp",
         cover: "indicators",
         category: t("Data dashboards", "Tableaux de bord", "لوحات البيانات"),
         technologies: ["Next.js", "React", "Tailwind CSS"],
         photos: [
-          { image: "work/indicators-assistant.webp", label: t("AI assistant", "Assistant IA", "المساعد الذكي") },
-          { image: "work/indicators-compare.webp", label: t("Country comparison", "Comparaison par pays", "مقارنة الدول") }
+          {
+            image: "work/indicators.webp",
+            label: overview,
+            alt: t(
+              "Arabic homepage with an industrial data ticker, site search and an AI assistant button.",
+              "Accueil en arabe avec un bandeau de données industrielles, un champ de recherche et un bouton d’assistant IA.",
+              "الصفحة الرئيسية بالعربية تعرض شريط البيانات الصناعية والبحث وزر المساعد الذكي."
+            )
+          },
+          {
+            image: "work/indicators-assistant.webp",
+            label: t("AI assistant", "Assistant IA", "المساعد الذكي"),
+            alt: t(
+              "The AI assistant opens beside country reports and suggests comparing inflation across three countries.",
+              "L’assistant IA s’ouvre à côté des rapports et suggère de comparer l’inflation de trois pays.",
+              "يظهر المساعد الذكي بجانب تقارير الدول ويقترح مقارنة التضخم بين ثلاث دول."
+            )
+          },
+          {
+            image: "work/indicators-compare.webp",
+            label: t("Country comparison", "Comparaison par pays", "مقارنة الدول"),
+            alt: t(
+              "A bar chart compares countries, with green bars above zero and red bars below.",
+              "Un graphique compare les pays avec des barres vertes au-dessus de zéro et rouges en dessous.",
+              "يقارن رسم بالأعمدة بين الدول، باللون الأخضر فوق الصفر والأحمر تحته."
+            )
+          }
         ],
         note: t(
           "I helped build the dashboards. Select a year to compare countries on one chart, or open a country’s profile to explore its indicators.",
@@ -65,13 +90,37 @@ export function pages() {
         link: "https://aiip.aidsmo.org/ar"
       },
       {
-        image: "work/minerals.webp",
         cover: "minerals",
         category: t("Maps & markets", "Cartes et marchés", "الخرائط والأسواق"),
         technologies: ["React", "JavaScript", "Apache ECharts"],
         photos: [
-          { image: "work/minerals-prices.webp", label: t("Price charts", "Cours des minéraux", "رسوم الأسعار") },
-          { image: "work/minerals-catalogue.webp", label: t("Mineral resources", "Ressources minérales", "الموارد المعدنية") }
+          {
+            image: "work/minerals.webp",
+            label: overview,
+            alt: t(
+              "The Future Minerals homepage shows a live price ticker above links to maps and investments.",
+              "L’accueil de la plateforme affiche un bandeau de cours au-dessus des liens vers les cartes et les investissements.",
+              "تعرض الصفحة الرئيسية شريط الأسعار أعلى روابط الخرائط والاستثمارات."
+            )
+          },
+          {
+            image: "work/minerals-prices.webp",
+            label: t("Price charts", "Cours des minéraux", "رسوم الأسعار"),
+            alt: t(
+              "The aluminium price chart sits beside a metal selector, with a one-month range selected.",
+              "Le graphique du cours de l’aluminium s’affiche à côté de la liste des métaux, sur une période d’un mois.",
+              "يظهر رسم سعر الألمنيوم بجانب قائمة المعادن مع تحديد فترة شهر واحد."
+            )
+          },
+          {
+            image: "work/minerals-catalogue.webp",
+            label: t("Mineral resources", "Ressources minérales", "الموارد المعدنية"),
+            alt: t(
+              "A row of mineral cards pairs rock samples with their names.",
+              "Une rangée de fiches présente des échantillons de roches et leurs noms.",
+              "تعرض بطاقات الموارد عينات الصخور مع أسمائها."
+            )
+          }
         ],
         note: t(
           "The aluminium chart shows how prices moved over a month, a quarter or a year. Switch between a line, bars and a shaded area to read the same series in different ways.",
@@ -87,13 +136,37 @@ export function pages() {
         link: "https://arabpfm.org/ar/home"
       },
       {
-        image: "work/library.webp",
         cover: "library",
         category: t("Search & discovery", "Recherche documentaire", "البحث والاكتشاف"),
         technologies: ["Next.js", "React", "Tailwind CSS"],
         photos: [
-          { image: "work/library-catalogue.webp", label: t("Catalogue", "Catalogue", "الفهرس") },
-          { image: "work/library-search.webp", label: t("Advanced search", "Recherche avancée", "البحث المتقدم") }
+          {
+            image: "work/library.webp",
+            label: overview,
+            alt: t(
+              "Arabic library homepage with search and subject navigation above a bookshelf photograph.",
+              "Accueil de la bibliothèque en arabe, avec recherche et thèmes au-dessus d’une photo de rayonnages.",
+              "صفحة المكتبة بالعربية مع البحث والموضوعات أعلى صورة رفوف الكتب."
+            )
+          },
+          {
+            image: "work/library-catalogue.webp",
+            label: t("Catalogue", "Catalogue", "الفهرس"),
+            alt: t(
+              "Book covers are grouped by subject beneath category filters.",
+              "Les couvertures sont regroupées par thème sous les filtres du catalogue.",
+              "تظهر أغلفة الكتب مجمّعة حسب الموضوع أسفل مرشحات الفهرس."
+            )
+          },
+          {
+            image: "work/library-search.webp",
+            label: t("Advanced search", "Recherche avancée", "البحث المتقدم"),
+            alt: t(
+              "Keyword, year and content-type filters sit above three matching industrial studies.",
+              "Les filtres par mot-clé, année et type de contenu s’affichent au-dessus de trois études industrielles.",
+              "تعرض صفحة البحث مرشحات الكلمات والسنة ونوع المحتوى أعلى ثلاث دراسات صناعية مطابقة."
+            )
+          }
         ],
         note: t(
           "Readers can search by title, author or topic, then narrow the results by publication year and content type.",
@@ -109,13 +182,37 @@ export function pages() {
         link: "https://library-aidsmo.duckdns.org/"
       },
       {
-        image: "work/aimtci.webp",
         cover: "training",
         category: t("Training & education", "Formation", "التدريب والتعليم"),
         technologies: ["JavaScript", "Tailwind CSS", "Axios"],
         photos: [
-          { image: "work/aimtci-courses.webp", label: t("Courses", "Cours", "الدورات") },
-          { image: "work/aimtci-programs.webp", label: t("Programs", "Programmes", "البرامج") }
+          {
+            image: "work/aimtci.webp",
+            label: overview,
+            alt: t(
+              "The AIMTCI homepage promotes AI training and links to the institute’s training plan.",
+              "L’accueil de l’AIMTCI présente ses formations en IA et renvoie vers le plan de formation.",
+              "تقدّم الصفحة الرئيسية للمعهد دورات الذكاء الاصطناعي ورابط خطة التدريب."
+            )
+          },
+          {
+            image: "work/aimtci-courses.webp",
+            label: t("Courses", "Cours", "الدورات"),
+            alt: t(
+              "Course cards show the topic, number of lessons and total hours.",
+              "Les fiches des cours indiquent le thème, le nombre de leçons et la durée.",
+              "تعرض بطاقات الدورات الموضوع وعدد الدروس ومجموع الساعات."
+            )
+          },
+          {
+            image: "work/aimtci-programs.webp",
+            label: t("Programs", "Programmes", "البرامج"),
+            alt: t(
+              "Hexagonal program illustrations surround the environment and sustainability category.",
+              "Des illustrations hexagonales entourent la catégorie environnement et durabilité.",
+              "تحيط رسومات سداسية بفئة البيئة والاستدامة في صفحة البرامج."
+            )
+          }
         ],
         note: t(
           "Each course card shows the subject, delivery format, number of lessons and total hours, so visitors can compare the time commitment before enrolling.",
@@ -131,13 +228,37 @@ export function pages() {
         link: "https://beta.aimtci-aidsmo.org/ar"
       },
       {
-        image: "work/balegh.webp",
         cover: "balegh",
         category: t("Civic technology", "Technologie citoyenne", "التقنية المدنية"),
         technologies: ["JavaScript", "React", "Leaflet", "Python", "SQLite"],
         photos: [
-          { image: "work/balegh-reports.webp", label: t("Reports", "Signalements", "البلاغات") },
-          { image: "work/balegh-forum.webp", label: t("Community", "Communauté", "المجتمع") }
+          {
+            image: "work/balegh.webp",
+            label: overview,
+            alt: t(
+              "A report list sits next to a map of Morocco with colored markers for reported issues.",
+              "Une liste de signalements jouxte une carte du Maroc avec des repères colorés.",
+              "تظهر قائمة البلاغات بجانب خريطة المغرب وعلامات ملوّنة تحدد أماكن المشاكل."
+            )
+          },
+          {
+            image: "work/balegh-reports.webp",
+            label: t("Reports", "Signalements", "البلاغات"),
+            alt: t(
+              "Status filters sit above reports about a pothole and broken streetlights.",
+              "Des filtres de statut surmontent les signalements d’un nid-de-poule et de lampadaires en panne.",
+              "تظهر مرشحات الحالة فوق بلاغات عن حفرة في الطريق ومصابيح إنارة معطلة."
+            )
+          },
+          {
+            image: "work/balegh-forum.webp",
+            label: t("Community", "Communauté", "المجتمع"),
+            alt: t(
+              "Forum threads ask about lighting at crossings and organizing a neighborhood cleanup.",
+              "Le forum propose des discussions sur l’éclairage des passages et une opération de nettoyage du quartier.",
+              "تتناول نقاشات المنتدى إضاءة المعابر وتنظيم حملة تنظيف في الحي."
+            )
+          }
         ],
         note: t(
           "I paired a custom map of Morocco with street maps from OpenStreetMap. Neighbors can zoom in to locate a report or start a discussion in the community forum.",

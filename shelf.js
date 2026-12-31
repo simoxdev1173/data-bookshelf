@@ -97,15 +97,12 @@ function pageLink(page) {
 }
 
 function projectNote(project) {
-  const photos = [
-    { image: project.image, label: t("Overview", "Aperçu", "نظرة عامة") },
-    ...project.photos
-  ];
+  const { photos } = project;
   return `
     <li>
       <details class="project-note" data-cover="${project.cover}">
         <summary class="project-cover">
-          <img class="cover-preview" src="assets/${project.image}" alt="">
+          <img class="cover-preview" src="assets/${photos[0].image}" alt="${photos[0].alt}">
           <span class="cover-caption">
             <img class="cover-sticker" src="assets/art/cover-${project.cover}.webp" alt="">
             <span>
@@ -117,9 +114,9 @@ function projectNote(project) {
         </summary>
         <div class="note-body">
           <div class="photo-tabs" role="group" aria-label="${t("Screenshots", "Captures d’écran", "لقطات الشاشة")}">
-            ${photos.map(({ image, label }, index) => `
+            ${photos.map(({ image, label, alt }, index) => `
               <button class="photo-tab" aria-label="${label}" aria-pressed="${index === 0}">
-                <img src="assets/${image}" alt="">
+                <img src="assets/${image}" alt="${alt}" aria-hidden="true">
                 <span>${label}</span>
               </button>`).join("")}
             <span class="photo-caption" aria-hidden="true">${photos[0].label}</span>
@@ -147,7 +144,9 @@ function renderProjectCollection() {
     const tabs = note.querySelectorAll(".photo-tab");
     for (const tab of tabs) {
       tab.addEventListener("click", () => {
-        preview.src = tab.querySelector("img").src;
+        const thumbnail = tab.querySelector("img");
+        preview.src = thumbnail.src;
+        preview.alt = thumbnail.alt;
         note.querySelector(".photo-caption").textContent = tab.getAttribute("aria-label");
         tabs.forEach(button => button.setAttribute("aria-pressed", String(button === tab)));
         preview.scrollIntoView({ block: "nearest" });
