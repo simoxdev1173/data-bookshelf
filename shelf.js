@@ -48,7 +48,7 @@ function renderShelf() {
     "Je crée des applications web, des tableaux de bord et des assistants IA en arabe. J’aime rendre les données utiles, que ce soit pour comparer les prix des minerais ou signaler un problème dans sa rue.",
     "أطوّر تطبيقات ويب ولوحات بيانات ومساعدات ذكية باللغة العربية. أحبّ أن أرى الناس يستفيدون من البيانات، سواء لمقارنة أسعار المعادن أو للإبلاغ عن مشكلة في حيّهم."
   );
-  find(".water-can").setAttribute("aria-label", t("Water the plant", "Arroser la plante", "اسقِ النبتة"));
+  find(".plant").setAttribute("aria-label", t("Water the plant", "Arroser la plante", "اسقِ النبتة"));
   find(".plant-status").textContent = "";
   find(".envelope span").textContent = t("Contact me", "Contact", "راسلني");
   find(".wall-postcard figcaption").textContent = t("Greetings from Rabat", "Le bonjour de Rabat", "تحية من الرباط");
@@ -85,13 +85,12 @@ find(".scene").addEventListener("click", event => {
   if (trigger) openBook(trigger);
 });
 
-const wateringCan = find(".water-can");
-wateringCan.addEventListener("click", () => {
-  if (wateringCan.classList.contains("pouring")) return;
-  const plant = find(".plant");
+const plant = find(".plant");
+plant.addEventListener("click", () => {
+  if (plant.classList.contains("pouring")) return;
   const firstDrink = !plant.classList.contains("watered");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    wateringCan.classList.add("pouring");
+    plant.classList.add("pouring");
   }
   plant.classList.add("watered");
   chime(740);
@@ -100,7 +99,7 @@ wateringCan.addEventListener("click", () => {
     : t("The plant got another drink!", "La plante a encore été arrosée !", "سُقيت النبتة مرة أخرى!");
 });
 for (const event of ["animationend", "animationcancel"]) {
-  wateringCan.querySelector("img").addEventListener(event, () => wateringCan.classList.remove("pouring"));
+  find(".water-can img").addEventListener(event, () => plant.classList.remove("pouring"));
 }
 
 function illustration(page) {
@@ -192,17 +191,26 @@ function renderCertificates({ certificates }) {
   const placeholder = t("Certificate placeholder", "Certificat à ajouter", "نموذج مؤقت للشهادة");
   spread.innerHTML = `
     <ul class="book-spread" role="list">
-      ${certificates.map(({ issuer, icon: symbol, title, text }) => `
-        <li class="certificate">
-          <div class="certificate-placeholder">
-            ${icon(symbol)}
-            <span>${placeholder}</span>
-          </div>
+      ${certificates.map(certificate => {
+        const { issuer, title, text, link, action } = certificate;
+        const details = `
           <p class="certificate-issuer" dir="ltr" lang="en">${issuer}</p>
           <h3>${title}</h3>
-          <p>${text}</p>
-        </li>`).join("")}
-  </ul>`;
+          <p>${text}</p>`;
+        const content = link ? `
+          <a class="certificate-link" href="${link}" target="_blank" rel="noopener">
+            ${illustration(certificate)}
+            ${details}
+            <span class="action">${action} ${icon("ArrowUpRight")}</span>
+          </a>` : `
+          <div class="certificate-placeholder">
+            ${illustration(certificate)}
+            <span>${placeholder}</span>
+          </div>
+          ${details}`;
+        return `<li class="certificate">${content}</li>`;
+      }).join("")}
+    </ul>`;
 }
 
 function renderAiLab({ ai }) {

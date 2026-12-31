@@ -331,7 +331,17 @@ dialog:is([data-open="certificates"], [data-open="ai"]) article {
 .certificate:nth-child(2) {
   --certificate-paper: #f6e6ff;
   --certificate-line: #9978a7;
+  align-self: start;
 }
+.certificate-link { display: block; }
+.certificate-link img {
+  width: 100%;
+  max-height: 30vh;
+  aspect-ratio: 22 / 17;
+  object-fit: contain;
+}
+.certificate-link .action { margin-top: 12px; }
+.certificate-link:is(:hover, :focus-visible) .action { background: var(--gold); }
 .certificate-placeholder {
   display: grid;
   justify-items: center;

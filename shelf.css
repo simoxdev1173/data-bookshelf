@@ -237,9 +237,15 @@ h1 span::after {
   z-index: 1;
   filter: drop-shadow(.16cqw .38cqw .12cqw #6e361945);
 }
-.plant { left: 1%; width: 14.6%; transform-origin: 50% 100%; }
-.plant img { transition: transform .55s ease .75s; transform-origin: center bottom; }
-.plant.watered img { transform: scale(1.055); }
+.plant { left: 1%; width: 14.6%; border-radius: 40%; }
+.plant > img { transition: scale .6s ease .9s; transform-origin: center bottom; }
+.plant.watered > img { scale: 1.055; }
+.plant.pouring > img { animation: sway .85s .9s ease-in-out; }
+@keyframes sway {
+  25% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg); }
+  85% { transform: rotate(1deg); }
+}
 .flower {
   position: absolute;
   top: -5%;
@@ -254,10 +260,10 @@ h1 span::after {
     radial-gradient(circle at 28% 82%, #ffdf6c 0 19%, transparent 20%),
     radial-gradient(circle at 16% 42%, #ffdf6c 0 19%, transparent 20%);
   filter: drop-shadow(1px 2px 1px #73411e5c);
-  transform: scale(0);
-  transition: transform .55s cubic-bezier(.18,.9,.3,1.35) .85s;
+  transform: scale(0) rotate(-65deg);
+  transition: transform .6s cubic-bezier(.18,.9,.3,1.35) 1.35s;
 }
-.watered .flower { transform: scale(1); }
+.watered .flower { transform: scale(1) rotate(0); }
 .robot { width: 7.7%; left: 13%; animation: hello 6s ease-in-out infinite; }
 .robot:hover { animation-play-state: paused; scale: 1.09; }
 .robot, .envelope { transition: scale .25s; }
@@ -348,45 +354,75 @@ h1 span::after {
 .wall-postcard img { width: 100%; aspect-ratio: 1.85; object-fit: cover; object-position: center 64%; }
 .wall-postcard figcaption { padding-block-end: .16em; }
 .water-can {
-  --fall: 6cqw;
   position: absolute;
-  z-index: 3;
-  top: 13%;
-  left: .5%;
-  width: 11.5%;
-  min-height: 44px;
-  filter: drop-shadow(.2cqw .4cqw .18cqw #73503955);
+  bottom: 138%;
+  left: -4%;
+  width: 76%;
+  opacity: 0;
+  transform: translateY(16%) rotate(-10deg);
+  transition: opacity .2s, transform .3s cubic-bezier(.2,.8,.35,1.3);
+  pointer-events: none;
 }
-.water-can img {
-  width: 100%;
-  height: auto;
-  transition: transform .2s ease;
+.water-can img { width: 100%; height: auto; }
+.plant:is(:focus-visible, .pouring) .water-can {
+  opacity: 1;
+  transform: none;
 }
-.water-can:is(:hover, :focus-visible) img { transform: translateY(-3px) rotate(6deg); }
+@media (hover: hover) {
+  .plant:hover .water-can {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  /* Keep the can clickable as the pointer crosses the gap above the leaves. */
+  .water-can::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 -70%;
+  }
+}
 .water-drop {
   position: absolute;
-  top: 84%;
-  left: 86%;
-  width: 6%;
+  top: 82%;
+  left: 84%;
+  width: 7%;
   aspect-ratio: 1;
   border-radius: 60% 0 60% 60%;
-  background: #4db7f7;
+  background: radial-gradient(circle at 35% 35%, white 12%, #84e8ff 18%, #379ae2 85%);
   border: 1px solid #205e92;
   opacity: 0;
   pointer-events: none;
 }
-.water-can.pouring img { animation: pour-can 1.6s ease-in-out; }
-.pouring .water-drop { animation: water-fall .55s .38s ease-in both; }
-.pouring .water-drop:nth-of-type(2) { animation-delay: .56s; left: 89%; }
-.pouring .water-drop:nth-of-type(3) { animation-delay: .74s; }
+.pouring .water-can img { animation: pour-can 2s ease-in-out; }
+.pouring .water-drop { animation: water-fall .44s .5s ease-in 2; }
+.pouring .water-drop:nth-of-type(2) { animation-delay: .62s; --drift: 110%; }
+.pouring .water-drop:nth-of-type(3) { animation-delay: .74s; --drift: -180%; }
+.pouring::after {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: 60%;
+  width: 4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: -1.5cqw -.6cqw #379ae2, -.4cqw -1.4cqw #66ccff, 1.3cqw -.9cqw #379ae2;
+  opacity: 0;
+  animation: splash .44s .92s ease-out 2;
+}
 @keyframes pour-can {
-  0%,100% { transform: rotate(0); }
-  24%,76% { transform: rotate(54deg); }
+  12% { transform: translateY(-5%) rotate(-7deg); }
+  25%,72% { transform: rotate(56deg); }
+  93% { transform: rotate(-5deg); }
 }
 @keyframes water-fall {
-  0% { opacity: 0; transform: rotate(-45deg); }
-  15%,85% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-1cqw, var(--fall)) rotate(-45deg); }
+  0% { transform: rotate(-45deg) scale(.5); }
+  12%,85% { opacity: 1; }
+  100% { transform: translate(var(--drift, -60%), 940%) rotate(-45deg) scale(1.25); }
+}
+@keyframes splash {
+  0% { transform: scale(0); }
+  35% { opacity: 1; }
+  100% { transform: scale(1.3); }
 }
 .books {
   --u: 1cqw;
@@ -509,7 +545,6 @@ h1 span::after {
   .last .books { left: 7%; }
   .plant { width: 22%; left: 0; }
   .robot { width: 15%; left: 83%; }
-  .water-can { top: 21%; width: 18%; --fall: 15cqw; }
   .wall-notes {
     position: relative;
     inset: auto;

@@ -277,20 +277,22 @@ export function pages() {
     ],
     certificates: [
       {
-        issuer: "Meta",
-        icon: "CodeXml",
-        title: t("React", "React", "React"),
-        text: t("Frontend development", "Développement frontend", "تطوير الواجهات")
-      },
-      {
         issuer: "Harvard University · CS50",
-        icon: "BrainCircuit",
+        image: "work/cs50ai.png",
+        link: "https://cs50.harvard.edu/certificates/f494f689-d9e7-4e12-ba68-cf015cdcb021",
+        action: t("View certificate (PDF)", "Voir le certificat (PDF)", "عرض الشهادة (PDF)"),
         title: t(
           "Introduction to Artificial Intelligence with Python",
           "Introduction à l’intelligence artificielle avec Python",
           "مقدمة في الذكاء الاصطناعي باستخدام بايثون"
         ),
-        text: t("Artificial intelligence", "Intelligence artificielle", "الذكاء الاصطناعي")
+        text: t("2026 · 12 projects completed", "2026 · 12 projets réalisés", "2026 · أنجزت 12 مشروعًا")
+      },
+      {
+        issuer: "Meta",
+        icon: "CodeXml",
+        title: t("React", "React", "React"),
+        text: t("Frontend development", "Développement frontend", "تطوير الواجهات")
       }
     ],
     ai: [
