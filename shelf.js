@@ -37,10 +37,9 @@ function updateClock() {
 
 function setupContributions() {
   const note = find(".contributions");
-  const { year, total, rows } = contributions;
+  const { total, rows } = contributions;
   note.href = github;
   note.querySelector("strong").textContent = total;
-  find(".contribution-year").textContent = year;
   find(".weeks").innerHTML = Array.from(rows[0], (_, week) => `
     <span class="week" style="--week:${week}">
       ${rows.map(row => row[week] ? `<span data-level="${row[week]}"></span>` : "").join("")}
@@ -76,7 +75,11 @@ function renderShelf() {
   find(".wall-portrait span").textContent = t("Hi, I’m Mohammed!", "Moi, c’est Mohammed !", "مرحباً، أنا محمد!");
   find(".wall-study span").textContent = t("Big Data & AI at EST Salé", "Big Data et IA à l’EST Salé", "البيانات والذكاء الاصطناعي · EST Salé");
   find(".place span").textContent = t("Rabat, Morocco", "Rabat, Maroc", "الرباط، المغرب");
-  find(".contribution-label").textContent = t("contributions", "contributions", "مساهمة");
+  find(".contribution-label").textContent = t(
+    "contributions in the last year",
+    "contributions sur un an",
+    "مساهمة خلال عام"
+  );
   const month = new Intl.DateTimeFormat(language.value, { month: "short" });
   find(".months").innerHTML = Array.from({ length: 12 }, (_, index) =>
     `<span>${month.format(new Date(contributions.year, index, 1))}</span>`
