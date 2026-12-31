@@ -220,8 +220,10 @@ function openBook(trigger) {
 
 function turn(step) {
   if (pageIndex < 0 || chapter.length < 2) return;
+  const turningFromPage = spread.contains(document.activeElement);
   pageIndex = (pageIndex + step + chapter.length) % chapter.length;
   renderPage();
+  if (turningFromPage) spread.focus({ preventScroll: true });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const angle = (document.dir === "rtl" ? -1 : 1) * step * 16;
     spread.animate([
