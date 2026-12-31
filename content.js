@@ -23,6 +23,22 @@ export const books = [
 export const email = "mohammedelattar4work@hotmail.com";
 export const github = "https://github.com/simoxdev1173";
 
+// GitHub snapshot. Update the year and total here. Rows run Sunday to Saturday,
+// one digit per week (0 = empty, 1–4 = light to dark). Omit trailing future days.
+export const contributions = {
+  year: 2026,
+  total: 707,
+  rows: [
+    "00000000000000000010000000000000000000100000000000000",
+    "13124422121000230131202222130010020100120021222003403",
+    "23212322320101442110122222021001220000130211130040201",
+    "22002232312100114111302202210120220002210122110223202",
+    "02244321221001223103301211110000201102112101100022123",
+    "0224243111100142201112402224220000111110030100121000",
+    "0001000000000000000000000000000000000000000000000000"
+  ]
+};
+
 export function pages() {
   const overview = t("Overview", "Aperçu", "نظرة عامة");
   return {

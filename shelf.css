@@ -332,7 +332,7 @@ h1 span::after {
 .wall-study img { width: 62%; margin: auto; mix-blend-mode: multiply; }
 .wall-notes button { transition: transform .22s ease; }
 .wall-notes button:is(:hover,:focus-visible) { transform: translateY(-4px); z-index: 2; }
-.wall-notes button::before {
+.wall-notes button::before, .contributions::before, .contributions::after {
   content: "";
   position: absolute;
   left: 28%;
@@ -517,8 +517,85 @@ h1 span::after {
 @keyframes shelve {
   from { opacity: 0; transform: translateY(-12%) rotateY(35deg); }
 }
+.contributions:not([hidden]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3%;
+  width: min(66%, 800px);
+  margin: -3.8% auto 16px;
+  padding: 16px 18px 12px;
+  border: 1px solid #b59567;
+  background: #fffdf3;
+  box-shadow: 1px 4px 7px #5c361933;
+  rotate: -.8deg;
+  transition: transform .25s ease;
+}
+.contributions::before, .contributions::after {
+  top: -9px;
+  width: 12%;
+  height: clamp(15px, 1.5vw, 22px);
+  background: repeating-linear-gradient(115deg, #ffc34eba 0 6px, #ffdb84bf 6px 12px);
+}
+.contributions::before { left: 4%; rotate: -6deg; }
+.contributions::after { left: 84%; rotate: 6deg; }
+.contributions:is(:hover, :focus-visible) { transform: translateY(-3px) rotate(.8deg); }
+.contribution-summary {
+  display: grid;
+  justify-items: center;
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+.contribution-source {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  font-size: .92em;
+  white-space: nowrap;
+}
+.contribution-summary strong {
+  font: 400 clamp(32px, 3vw, 48px)/1.18 var(--serif);
+  background: linear-gradient(transparent 69%, #ffda70 69% 88%, transparent 88%);
+}
+.calendar { flex: 1; min-width: 0; container-type: inline-size; }
+.months, .weeks { display: flex; }
+.months {
+  font-size: clamp(11px, 2.4cqw, 14px);
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-align: start;
+}
+.months span, .week { flex: 1; min-width: 0; }
+.months:lang(ar) { font-size: max(11px, 2cqw); }
+.weeks, .week { gap: max(1px, .38cqw); }
+.week { display: flex; flex-direction: column; transition: transform .18s; }
+.week:hover { transform: translateY(-3px); }
+.week span {
+  aspect-ratio: 1;
+  border-radius: 23%;
+  background: #ede7d8;
+}
+.week [data-level="1"] { background: #b9df97; }
+.week [data-level="2"] { background: #6bc480; }
+.week [data-level="3"] { background: #299673; }
+.week [data-level="4"] { background: #116354; }
+@keyframes fill-week {
+  from { background: #ede7d8; transform: scale(.7); }
+  65% { transform: scale(1.16); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .book .spine { animation: shelve .55s calc(var(--order) * 70ms) backwards; }
+  .waiting .week span { background: #ede7d8; }
+  .revealed .week span:not([data-level="0"]) {
+    animation: fill-week .4s ease-out calc(var(--week) * 24ms) backwards;
+  }
+}
+@container (max-width: 440px) {
+  .months span:nth-child(even) { display: none; }
+}
+@container (max-width: 580px) {
+  .months:lang(ar) span:nth-child(even) { display: none; }
 }
 @media (max-width: 740px) {
   main { width: min(94%, 520px); padding-block: 18px 10px; }
@@ -565,6 +642,22 @@ h1 span::after {
   .wall-notes button::before { top: -1.35cqw; height: 2.7cqw; }
   .envelope { width: 34%; right: 7%; }
   .envelope span { font-size: 3.7cqw; }
+  .contributions:not([hidden]) {
+    width: 96%;
+    margin: 8% auto 10px;
+    padding: 10px 12px 14px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .contribution-summary {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    gap: 5px;
+  }
+  .contribution-label { margin-inline-end: auto; }
+  .contribution-source { order: 1; align-self: center; }
+  .calendar { width: 100%; }
 }
 @media (max-width: 480px) {
   h1 { max-width: 8em; margin: auto; font-size: 10.4vw; }
@@ -572,6 +665,8 @@ h1 span::after {
   .download svg { width: 20px; height: 20px; }
 }
 @media (max-width: 370px) {
+  .contribution-summary { font-size: 12px; gap: 4px; }
+  .contribution-summary strong { font-size: 27px; }
   .place { display: grid; grid-template-columns: auto 1fr; gap: 0 6px; }
   .place svg { grid-row: span 2; }
   .place time { border: 0; padding: 0; }
