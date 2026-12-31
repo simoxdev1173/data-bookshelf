@@ -367,6 +367,7 @@ h1 span::after {
 .plant:is(:focus-visible, .pouring) .water-can {
   opacity: 1;
   transform: none;
+  pointer-events: auto;
 }
 @media (hover: hover) {
   .plant:hover .water-can {
