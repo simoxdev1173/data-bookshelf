@@ -1,5 +1,4 @@
 import { books, email, github, language, pages, t } from "./content.js";
-import { mountPlot } from "./plot.js";
 
 const find = selector => document.querySelector(selector);
 const dialog = find("dialog");
@@ -45,7 +44,7 @@ function renderShelf() {
   find("h1").innerHTML = t("Mohammed’s <span>Bookshelf</span>", "La <span>bibliothèque</span> de Mohammed", "<span>مكتبة</span> محمد");
   document.title = find("h1").textContent + " · Mohammed El Attar";
   find(".intro p").textContent = t("Full-stack Developer · Big Data & AI", "Développeur full-stack · Big Data et IA", "مطوّر ويب متكامل · البيانات الضخمة والذكاء الاصطناعي");
-  find(".hint span").textContent = t("Pick a book!", "Choisis un livre !", "اختر كتاباً!");
+  find(".library-card span").textContent = t("Library card", "Carte de bibliothèque", "بطاقة المكتبة");
   find(".envelope span").textContent = t("Contact me", "Contact", "راسلني");
   find(".wall-postcard figcaption").textContent = t("Greetings from Rabat", "Le bonjour de Rabat", "تحية من الرباط");
   find(".wall-portrait span").textContent = t("Hi, I’m Mohammed!", "Moi, c’est Mohammed !", "مرحباً، أنا محمد!");
@@ -82,8 +81,6 @@ find(".scene").addEventListener("click", event => {
 });
 
 function illustration(page) {
-  if (page.video) return `<video controls playsinline preload="none" poster="assets/work/${page.video}.webp"
-    aria-label="${page.title}" src="assets/work/${page.video}.mp4"></video>`;
   if (page.logo) return `<img class="logo" src="assets/work/${page.logo}" alt="">`;
   if (page.image) return `<img src="assets/${page.image}" alt="">`;
   if (page.icon) return icon(page.icon);
@@ -133,11 +130,8 @@ function projectNote(project) {
     </li>`;
 }
 
-function renderProjectCollection() {
-  spread.removeAttribute("aria-label");
-  find(".pager").hidden = true;
-  spread.innerHTML = `<ul class="project-covers" role="list">${chapter.map(projectNote).join("")}</ul>`;
-  spread.scrollTop = 0;
+function renderProjectCollection({ projects }) {
+  spread.innerHTML = `<ul class="project-covers" role="list">${projects.map(projectNote).join("")}</ul>`;
   const notes = spread.querySelectorAll(".project-note");
   notes.forEach((note, index) => {
     const preview = note.querySelector(".cover-preview");
@@ -171,6 +165,81 @@ function renderProjectCollection() {
   });
 }
 
+function renderRecruiterCard({ projects }) {
+  const download = find(".download");
+  const featured = projects.filter(({ cover }) => cover === "indicators" || cover === "balegh");
+  spread.innerHTML = `
+    <div class="recruiter-card">
+      <div class="card-identity">
+        <img src="assets/work/mohammed.webp" alt="">
+        <div>
+          <h3>${find(".brand span").textContent}</h3>
+          <p>${find(".intro p").textContent}</p>
+        </div>
+      </div>
+      <h4>${t("Featured projects", "Projets sélectionnés", "مشاريع مختارة")}</h4>
+      <ul class="card-projects" role="list">
+        ${featured.map(project => `
+          <li>
+            <a href="${project.link}" target="_blank" rel="noopener">
+              <span><strong>${project.title}</strong><small>${project.category}</small></span>
+              ${icon("ArrowUpRight")}
+            </a>
+          </li>`).join("")}
+      </ul>
+      <div class="card-actions">
+        <a class="action" href="${download.getAttribute("href")}" download="${download.download}">${download.innerHTML}</a>
+        <a class="action" href="mailto:${email}">${t("Get in touch", "Écrivez-moi", "تواصل معي")}</a>
+      </div>
+    </div>`;
+}
+
+function renderCertificates({ certificates }) {
+  const placeholder = t("Certificate placeholder", "Certificat à ajouter", "نموذج مؤقت للشهادة");
+  spread.innerHTML = `
+    <ul class="book-spread" role="list">
+      ${certificates.map(({ issuer, icon: symbol, title, text }) => `
+        <li class="certificate">
+          <div class="certificate-placeholder">
+            ${icon(symbol)}
+            <span>${placeholder}</span>
+          </div>
+          <p class="certificate-issuer" dir="ltr" lang="en">${issuer}</p>
+          <h3>${title}</h3>
+          <p>${text}</p>
+        </li>`).join("")}
+  </ul>`;
+}
+
+function renderAiLab({ ai }) {
+  const promptLabel = t("Sample question", "Exemple de question", "سؤال نموذجي");
+  spread.innerHTML = `
+    <p class="lab-intro">${t(
+      "Watch two demos of Arabic-language assistants.",
+      "Découvrez deux démonstrations d’assistants en arabe.",
+      "شاهد عرضين لمساعدين يعملان باللغة العربية."
+    )}</p>
+    <ul class="book-spread" role="list">
+      ${ai.map(({ title, prompt, text, video }) => `
+        <li class="lab-note">
+          <h3 id="${video}-title">${title}</h3>
+          <div class="lab-prompt">
+            <span>${promptLabel}</span>
+            <p><q>${prompt}</q></p>
+          </div>
+          <video controls playsinline preload="none" poster="assets/work/${video}.webp"
+            aria-labelledby="${video}-title" aria-describedby="${video}-description" src="assets/work/${video}.mp4"></video>
+          <p id="${video}-description">${text}</p>
+        </li>`).join("")}
+    </ul>`;
+  const players = spread.querySelectorAll("video");
+  for (const player of players) {
+    player.addEventListener("play", () => {
+      for (const other of players) if (other !== player) other.pause();
+    });
+  }
+}
+
 function renderPage() {
   const page = chapter[pageIndex];
   spread.setAttribute("aria-label", page.title);
@@ -190,7 +259,6 @@ function renderPage() {
         <button class="action copy-email">${icon("Copy")} ${copy}</button>
         <a class="action" href="${github}">${icon("Github")} GitHub</a>` : ""}
     </div>`;
-  if (id === "data") mountPlot(find(".visual"));
   if (id === "contact") find(".copy-email").addEventListener("click", copyEmail);
   find(".pager").hidden = chapter.length < 2;
   find(".pager span").textContent = `${pageIndex + 1} / ${chapter.length}`;
@@ -211,24 +279,37 @@ async function copyEmail(event) {
 
 function openBook(trigger) {
   const id = trigger.dataset.book;
-  const title = id === "contact" ? find(".envelope span") : find(`.book[data-book="${id}"] .title`);
+  const title = find(`.book[data-book="${id}"] .title`) ?? trigger.querySelector("span");
+  const content = pages();
+  const renderCollection = {
+    projects: renderProjectCollection,
+    recruiter: renderRecruiterCard,
+    certificates: renderCertificates,
+    ai: renderAiLab
+  }[id];
   const bounds = trigger.getBoundingClientRect();
   dialog.style.setProperty("--from-x", bounds.left + bounds.width / 2 - innerWidth / 2 + "px");
   dialog.style.setProperty("--from-y", bounds.top + bounds.height / 2 - innerHeight / 2 + "px");
   dialog.style.setProperty("--cover", getComputedStyle(trigger).getPropertyValue("--cover"));
   dialog.dataset.open = id;
-  spread.setAttribute("aria-live", id === "projects" ? "off" : "polite");
+  spread.setAttribute("aria-live", renderCollection ? "off" : "polite");
   find("#book-name").textContent = title.textContent;
-  chapter = pages()[id];
+  chapter = content[id];
   pageIndex = 0;
-  if (id === "projects") renderProjectCollection();
-  else renderPage();
+  if (renderCollection) {
+    spread.removeAttribute("aria-label");
+    find(".pager").hidden = true;
+    renderCollection(content);
+    spread.scrollTop = 0;
+  } else {
+    renderPage();
+  }
   dialog.showModal();
   chime(523);
 }
 
 function turn(step) {
-  if (dialog.dataset.open === "projects" || chapter.length < 2) return;
+  if (find(".pager").hidden) return;
   const turningFromPage = spread.contains(document.activeElement);
   pageIndex = (pageIndex + step + chapter.length) % chapter.length;
   renderPage();
@@ -251,6 +332,7 @@ dialog.addEventListener("click", event => {
 });
 dialog.addEventListener("close", () => {
   if (dialog.open) return;
+  for (const player of spread.querySelectorAll("video")) player.pause();
   spread.replaceChildren();
   chime(392);
 });
@@ -260,7 +342,7 @@ function arrowStep(event) {
 }
 
 dialog.addEventListener("keydown", event => {
-  if (dialog.dataset.open === "projects" || chapter.length < 2 || event.target.closest("video")) return;
+  if (find(".pager").hidden || event.target.closest("video")) return;
   const step = arrowStep(event);
   if (!step) return;
   event.preventDefault();

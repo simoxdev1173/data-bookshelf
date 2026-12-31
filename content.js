@@ -13,7 +13,7 @@ export function t(en, fr, ar) {
 export const books = [
   { id: "about", icon: "Smile", title: ["About Me", "À propos", "من أنا"] },
   { id: "projects", icon: "FolderOpen", title: ["Projects", "Projets", "المشاريع"] },
-  { id: "data", icon: "ChartNoAxesCombined", title: ["Data Science", "Data Science", "علم البيانات"] },
+  { id: "certificates", icon: "GraduationCap", title: ["Certificates", "Certificats", "الشهادات"] },
   { id: "ai", icon: "BrainCircuit", title: ["AI Lab", "Labo IA", "مختبر الذكاء"] },
   { id: "experience", icon: "BriefcaseBusiness", title: ["Experience", "Expérience", "الخبرة"] },
   { id: "skills", icon: "CodeXml", title: ["Skills", "Outils", "المهارات"] },
@@ -275,23 +275,33 @@ export function pages() {
         action: t("View on GitHub", "Voir sur GitHub", "عرض على GitHub")
       }
     ],
-    data: [{
-      title: t("Who’s closest?", "Qui est le plus proche ?", "من الأقرب؟"),
-      text: t(
-        "The k-nearest neighbors algorithm classifies a new point by asking its closest neighbors to vote. Here, the two groups are circles and squares.",
-        "L’algorithme des k plus proches voisins classe un point en faisant voter ses voisins. Ici, les deux groupes sont les cercles et les carrés.",
-        "تصنّف خوارزمية أقرب الجيران النقطة الجديدة بتصويت أقرب النقاط إليها. المجموعتان هنا هما الدوائر والمربعات."
-      ),
-      note: t(
-        "Tap the plot or use the arrow keys to move the star. Change k to see how the vote shifts.",
-        "Touchez le graphique ou utilisez les flèches pour déplacer l’étoile. Modifiez k pour observer le vote.",
-        "اضغط على الرسم أو استخدم الأسهم لتحريك النجمة. غيّر عدد الجيران لترى كيف يتغيّر التصويت."
-      )
-    }],
+    certificates: [
+      {
+        issuer: "Meta",
+        icon: "CodeXml",
+        title: t("React", "React", "React"),
+        text: t("Frontend development", "Développement frontend", "تطوير الواجهات")
+      },
+      {
+        issuer: "Harvard University · CS50",
+        icon: "BrainCircuit",
+        title: t(
+          "Introduction to Artificial Intelligence with Python",
+          "Introduction à l’intelligence artificielle avec Python",
+          "مقدمة في الذكاء الاصطناعي باستخدام بايثون"
+        ),
+        text: t("Artificial intelligence", "Intelligence artificielle", "الذكاء الاصطناعي")
+      }
+    ],
     ai: [
       {
         video: "demo-1",
         title: t("Comparing inflation", "Comparer l’inflation", "مقارنة التضخم"),
+        prompt: t(
+          "How does inflation compare in Qatar, the UAE and Saudi Arabia?",
+          "Comment l’inflation se compare-t-elle au Qatar, aux Émirats et en Arabie saoudite ?",
+          "كيف تختلف معدلات التضخم بين قطر والإمارات والسعودية؟"
+        ),
         text: t(
           "Watch the Industrial Indicators assistant compare inflation in Qatar, the UAE and Saudi Arabia, then explain the chart in Arabic.",
           "L’assistant des indicateurs industriels compare l’inflation au Qatar, aux Émirats et en Arabie saoudite, puis explique le graphique en arabe.",
@@ -301,10 +311,15 @@ export function pages() {
       {
         video: "demo-2",
         title: t("The Arab Halal Mark", "La marque Halal arabe", "علامة حلال العربية"),
+        prompt: t(
+          "What does the Arab Halal Mark mean?",
+          "Que signifie la marque Halal arabe ?",
+          "ماذا تعني علامة حلال العربية؟"
+        ),
         text: t(
-          "What does the Arab Halal Mark mean? The second assistant explains how licensing and certification work in response to a question in Arabic.",
-          "Que signifie la marque Halal arabe ? Le deuxième assistant explique en arabe les démarches de licence et de certification.",
-          "ماذا تعني علامة حلال العربية؟ يجيب المساعد الثاني بالعربية ويشرح إجراءات الترخيص وإصدار الشهادات."
+          "The assistant explains how licensing and certification work in Arabic.",
+          "L’assistant explique en arabe les démarches de licence et de certification.",
+          "يشرح المساعد بالعربية إجراءات الترخيص وإصدار الشهادات."
         )
       }
     ],

@@ -160,7 +160,7 @@ h1 span::after {
   letter-spacing: -.02em;
   margin-top: .9em;
 }
-:lang(ar):is(h1, .brand, .hint, .envelope span) {
+:lang(ar):is(h1, .brand, .envelope span) {
   font-family: sans-serif;
   font-weight: 800;
   letter-spacing: 0;
@@ -317,22 +317,29 @@ h1 span::after {
 }
 .wall-postcard img { width: 100%; aspect-ratio: 1.85; object-fit: cover; object-position: center 64%; }
 .wall-postcard figcaption { padding-block-end: .16em; }
-.hint {
+.library-card {
   position: absolute;
-  width: 18%;
-  left: 1%;
-  top: 8%;
-  font: 700 2.55cqw/1 Caveat, cursive;
+  z-index: 2;
+  top: 10%;
+  left: 2%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .4cqw;
+  width: 16%;
+  min-height: 44px;
+  padding: .9cqw .4cqw;
+  font: 700 clamp(15px, 2.1cqw, 33px)/1 Caveat, cursive;
+  background: repeating-linear-gradient(transparent 0 11px, #b8895328 11px 12px), #ffe7a5;
+  border: 1px solid #a87840;
+  border-radius: 4px;
+  box-shadow: 1px 2px #fff3cf, 2px 5px 9px #73411e37;
   rotate: -8deg;
+  transition: transform .22s;
 }
-.hint svg {
-  width: 47%;
-  height: auto;
-  display: block;
-  margin: 3% 0 0 57%;
-  stroke-width: 2.8;
-  rotate: 10deg;
-}
+.library-card svg { width: clamp(15px, 2.1cqw, 29px); height: auto; }
+.library-card:is(:hover, :focus-visible) { transform: translateY(-4px) rotate(4deg); }
+.library-card:lang(ar) { font: 800 clamp(12px, 1.52cqw, 24px)/1.2 system-ui, sans-serif; }
 .books {
   --u: 1cqw;
   display: flex;
@@ -342,12 +349,13 @@ h1 span::after {
 .last .books { left: 51.9%; }
 [data-book="about"] { --w: 7.3; --h: 26.3; --cover: #86dbac; }
 [data-book="projects"] { --w: 8.2; --h: 30.1; --cover: #ff8879; }
-[data-book="data"] { --w: 7.6; --h: 28.6; --cover: #82caff; }
+[data-book="certificates"] { --w: 7.6; --h: 28.6; --cover: #82caff; }
 [data-book="ai"] { --w: 7.9; --h: 31.7; --cover: #ffcf49; }
 [data-book="experience"] { --w: 7.5; --h: 29.6; --cover: #bea1f8; }
 [data-book="skills"] { --w: 6.5; --h: 24.6; --cover: #68d7cd; }
 [data-book="education"] { --w: 6.8; --h: 27; --cover: #ffa55e; }
 [data-book="contact"] { --cover: #ff8879; }
+[data-book="recruiter"] { --cover: #ffe7a5; }
 .book {
   position: relative;
   width: calc(var(--u) * var(--w));
@@ -411,7 +419,7 @@ h1 span::after {
   font-size: calc(2.45 * var(--u));
 }
 .title:lang(ar) { letter-spacing: 0; }
-.book[data-book="data"] .title, .title:lang(fr) { font-size: calc(2.16 * var(--u)); }
+.title:lang(fr) { font-size: calc(2.16 * var(--u)); }
 @media (hover: hover) {
   .book:hover .spine { transform: translateY(-8%) rotateY(-9deg); }
 }
@@ -455,8 +463,7 @@ h1 span::after {
   .last .books { left: 7%; }
   .plant { width: 22%; left: 0; }
   .robot { width: 15%; left: 83%; }
-  .hint { top: 12%; font-size: 5cqw; width: 21%; left: 0; }
-  .hint svg { width: 65%; margin-left: 26%; }
+  .library-card { top: 12%; width: 19%; padding: 1cqw; }
   .wall-notes {
     position: relative;
     inset: auto;
