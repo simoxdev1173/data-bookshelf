@@ -115,8 +115,8 @@ function projectNote(project) {
         <div class="note-body">
           <div class="photo-tabs" role="group" aria-label="${t("Screenshots", "Captures d’écran", "لقطات الشاشة")}">
             ${photos.map(({ image, label, alt }, index) => `
-              <button class="photo-tab" aria-label="${label}" aria-pressed="${index === 0}">
-                <img src="assets/${image}" alt="${alt}" aria-hidden="true">
+              <button class="photo-tab" aria-label="${label}" aria-describedby="photo-${project.cover}-${index}" aria-pressed="${index === 0}">
+                <img id="photo-${project.cover}-${index}" src="assets/${image}" alt="${alt}" aria-hidden="true">
                 <span>${label}</span>
               </button>`).join("")}
             <span class="photo-caption" aria-hidden="true">${photos[0].label}</span>
