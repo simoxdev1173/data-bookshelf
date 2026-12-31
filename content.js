@@ -23,7 +23,7 @@ export const books = [
 export const email = "mohammedelattar4work@hotmail.com";
 export const github = "https://github.com/simoxdev1173";
 
-// GitHub snapshot. Update the year and total here. Rows run Sunday to Saturday,
+// Rolling-year GitHub snapshot. Update the snapshot year and total here. Rows run Sunday to Saturday,
 // one digit per week (0 = empty, 1–4 = light to dark). Omit trailing future days.
 export const contributions = {
   year: 2026,

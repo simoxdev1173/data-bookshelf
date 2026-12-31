@@ -547,6 +547,7 @@ h1 span::after {
   font-weight: 750;
   line-height: 1.2;
 }
+.contribution-label { max-width: 18ch; text-wrap: balance; }
 .contribution-source {
   display: flex;
   align-items: center;
@@ -655,7 +656,7 @@ h1 span::after {
     width: 100%;
     gap: 5px;
   }
-  .contribution-label { margin-inline-end: auto; }
+  .contribution-label { margin-inline-end: auto; text-align: start; }
   .contribution-source { order: 1; align-self: center; }
   .calendar { width: 100%; }
 }
