@@ -289,10 +289,12 @@ export function pages() {
         text: t("2026 · 12 projects completed", "2026 · 12 projets réalisés", "2026 · أنجزت 12 مشروعًا")
       },
       {
-        issuer: "Meta",
-        icon: "CodeXml",
-        title: t("React", "React", "React"),
-        text: t("Frontend development", "Développement frontend", "تطوير الواجهات")
+        issuer: "Meta · Coursera",
+        image: "work/meta-javascript.png",
+        link: "https://coursera.org/share/73e733b59d46cdffb745affea0769ae8",
+        action: t("Verify on Coursera", "Vérifier sur Coursera", "تحقق عبر كورسيرا"),
+        title: t("Programming with JavaScript", "Programmation en JavaScript", "البرمجة باستخدام JavaScript"),
+        text: t("December 18, 2024", "18 décembre 2024", "18 ديسمبر 2024")
       }
     ],
     ai: [
