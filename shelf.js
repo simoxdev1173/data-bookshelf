@@ -1,4 +1,4 @@
-import { books, email, github, language, pages, t } from "./content.js";
+import { books, contributions, email, github, language, pages, t } from "./content.js";
 
 const find = selector => document.querySelector(selector);
 const dialog = find("dialog");
@@ -35,6 +35,27 @@ function updateClock() {
   find("time").textContent = clock.format(new Date());
 }
 
+function setupContributions() {
+  const note = find(".contributions");
+  const { year, total, rows } = contributions;
+  note.href = github;
+  note.querySelector("strong").textContent = total;
+  find(".contribution-year").textContent = year;
+  find(".weeks").innerHTML = Array.from(rows[0], (_, week) => `
+    <span class="week" style="--week:${week}">
+      ${rows.map(row => row[week] ? `<span data-level="${row[week]}"></span>` : "").join("")}
+    </span>`).join("");
+  note.hidden = false;
+  if (!("IntersectionObserver" in window)) return;
+  note.classList.add("waiting");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .5) return;
+    note.classList.replace("waiting", "revealed");
+    observer.disconnect();
+  }, { threshold: .5 });
+  observer.observe(note);
+}
+
 function renderShelf() {
   const arabic = language.value === "ar";
   document.documentElement.lang = language.value;
@@ -55,6 +76,11 @@ function renderShelf() {
   find(".wall-portrait span").textContent = t("Hi, I’m Mohammed!", "Moi, c’est Mohammed !", "مرحباً، أنا محمد!");
   find(".wall-study span").textContent = t("Big Data & AI at EST Salé", "Big Data et IA à l’EST Salé", "البيانات والذكاء الاصطناعي · EST Salé");
   find(".place span").textContent = t("Rabat, Morocco", "Rabat, Maroc", "الرباط، المغرب");
+  find(".contribution-label").textContent = t("contributions", "contributions", "مساهمة");
+  const month = new Intl.DateTimeFormat(language.value, { month: "short" });
+  find(".months").innerHTML = Array.from({ length: 12 }, (_, index) =>
+    `<span>${month.format(new Date(contributions.year, index, 1))}</span>`
+  ).join("");
   sound.title = t("Sound effects", "Effets sonores", "المؤثرات الصوتية");
   sound.setAttribute("aria-label", sound.title);
   find(".close").setAttribute("aria-label", t("Close", "Fermer", "إغلاق"));
@@ -347,5 +373,6 @@ language.addEventListener("change", () => {
     // Keep the selection for this page when storage is unavailable.
   }
 });
+setupContributions();
 renderShelf();
 setInterval(updateClock, 1000);
