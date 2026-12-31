@@ -4,7 +4,6 @@ import { mountPlot } from "./plot.js";
 const find = selector => document.querySelector(selector);
 const dialog = find("dialog");
 const spread = find("article");
-const projectIndex = find(".project-index");
 const sound = find(".sound");
 const icon = name => `<svg aria-hidden="true"><use href="assets/art/icons.svg#${name}"/></svg>`;
 let audio;
@@ -57,7 +56,6 @@ function renderShelf() {
   find(".close").setAttribute("aria-label", t("Close", "Fermer", "إغلاق"));
   find(".prev").setAttribute("aria-label", t("Previous page", "Page précédente", "الصفحة السابقة"));
   find(".next").setAttribute("aria-label", t("Next page", "Page suivante", "الصفحة التالية"));
-  find(".project-index span").textContent = t("All projects", "Tous les projets", "كل المشاريع");
   clock = new Intl.DateTimeFormat(language.value, { timeZone: "Africa/Casablanca", hour: "2-digit", minute: "2-digit" });
   updateClock();
 
@@ -92,103 +90,107 @@ function illustration(page) {
   return "";
 }
 
-function renderProjectCollection(focusIndex) {
-  pageIndex = -1;
-  spread.removeAttribute("aria-label");
-  dialog.dataset.view = "collection";
-  delete dialog.dataset.cover;
-  projectIndex.hidden = true;
-  find(".pager").hidden = true;
-  spread.innerHTML = `
-    <ul class="project-covers" role="list">
-      ${chapter.map((project, index) => `
-        <li>
-          <button class="project-cover" data-cover="${project.cover}" data-page="${index}">
-            <img class="cover-preview" src="assets/${project.image}" alt="">
-            <span class="cover-caption">
-              <img class="cover-sticker" src="assets/art/cover-${project.cover}.webp" alt="">
-              <span>
-                <span class="cover-title">${project.title}</span>
-                <span class="cover-category">${project.category}</span>
-              </span>
-              ${icon("ChevronRight")}
-            </span>
-          </button>
-        </li>`).join("")}
-    </ul>`;
-  spread.scrollTop = 0;
-  const covers = spread.querySelectorAll(".project-cover");
-  for (const cover of covers) {
-    cover.addEventListener("click", () => {
-      pageIndex = Number(cover.dataset.page);
-      renderPage();
-      spread.focus({ preventScroll: true });
-      chime(659);
-    });
-  }
-  covers[focusIndex]?.focus();
+function pageLink(page) {
+  if (!page.link) return "";
+  const action = page.action || t("Visit website", "Voir le site", "زيارة الموقع");
+  return `<a class="action" href="${page.link}" target="_blank" rel="noopener">${action} ${icon("ArrowUpRight")}</a>`;
 }
 
-function projectPhotos(page) {
-  const overview = { image: page.image, label: t("Project overview", "Vue d’ensemble", "نظرة عامة") };
-  const photos = page.detail ? [overview, page.detail] : [overview];
-  const photo = document.createElement("img");
-  const figure = document.createElement("figure");
-  figure.className = "project-photo";
-  figure.append(photo);
-  const visual = find(".visual");
-  visual.append(figure);
-  const controls = photos.map(({ label }) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "photo-tab";
-    button.textContent = label;
-    return button;
-  });
-  function showPhoto(index) {
-    const { image, label } = photos[index];
-    photo.src = "assets/" + image;
-    photo.alt = page.title + " — " + label;
-    controls.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-  }
-  if (photos.length > 1) {
-    const tabs = document.createElement("div");
-    tabs.className = "photo-tabs";
-    controls.forEach((button, index) => {
-      button.addEventListener("click", () => showPhoto(index));
-      tabs.append(button);
+function projectNote(project) {
+  const photos = [
+    { image: project.image, label: t("Overview", "Aperçu", "نظرة عامة") },
+    ...project.photos
+  ];
+  return `
+    <li>
+      <details class="project-note" data-cover="${project.cover}">
+        <summary class="project-cover">
+          <img class="cover-preview" src="assets/${project.image}" alt="">
+          <span class="cover-caption">
+            <img class="cover-sticker" src="assets/art/cover-${project.cover}.webp" alt="">
+            <span>
+              <span class="cover-title">${project.title}</span>
+              <span class="cover-category">${project.category}</span>
+            </span>
+            ${icon("ChevronDown")}
+          </span>
+        </summary>
+        <div class="note-body">
+          <div class="photo-tabs" role="group" aria-label="${t("Screenshots", "Captures d’écran", "لقطات الشاشة")}">
+            ${photos.map(({ image, label }, index) => `
+              <button class="photo-tab" aria-label="${label}" aria-pressed="${index === 0}">
+                <img src="assets/${image}" alt="">
+                <span>${label}</span>
+              </button>`).join("")}
+            <span class="photo-caption" aria-hidden="true">${photos[0].label}</span>
+          </div>
+          <h3>${t("Technologies used", "Technologies utilisées", "التقنيات المستخدمة")}</h3>
+          <ul class="technologies" role="list">
+            ${project.technologies.map(tech => `<li dir="ltr">${tech}</li>`).join("")}
+          </ul>
+          <p>${project.text}</p>
+          <p>${project.note}</p>
+          ${pageLink(project)}
+        </div>
+      </details>
+    </li>`;
+}
+
+function renderProjectCollection() {
+  spread.removeAttribute("aria-label");
+  find(".pager").hidden = true;
+  spread.innerHTML = `<ul class="project-covers" role="list">${chapter.map(projectNote).join("")}</ul>`;
+  spread.scrollTop = 0;
+  const notes = spread.querySelectorAll(".project-note");
+  notes.forEach((note, index) => {
+    const preview = note.querySelector(".cover-preview");
+    const tabs = note.querySelectorAll(".photo-tab");
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        preview.src = tab.querySelector("img").src;
+        note.querySelector(".photo-caption").textContent = tab.getAttribute("aria-label");
+        tabs.forEach(button => button.setAttribute("aria-pressed", String(button === tab)));
+        preview.scrollIntoView({ block: "nearest" });
+        tab.scrollIntoView({ block: "nearest" });
+      });
+    }
+    note.addEventListener("toggle", () => {
+      if (note.open) {
+        note.scrollIntoView({ block: "start" });
+        note.querySelector(".photo-tabs").scrollIntoView({ block: "nearest" });
+      }
+      chime(note.open ? 659 : 494);
     });
-    visual.append(tabs);
-  }
-  showPhoto(0);
+    note.querySelector("summary").addEventListener("keydown", event => {
+      const step = arrowStep(event);
+      if (!step) return;
+      event.preventDefault();
+      const adjacent = notes[(index + step + notes.length) % notes.length];
+      if (note.open) adjacent.open = true;
+      adjacent.querySelector("summary").focus();
+    });
+  });
 }
 
 function renderPage() {
   const page = chapter[pageIndex];
   spread.setAttribute("aria-label", page.title);
   const id = dialog.dataset.open;
-  const project = id === "projects";
-  dialog.dataset.view = project ? "project" : "reading";
-  projectIndex.hidden = !project;
-  if (project) dialog.dataset.cover = page.cover;
-  const action = page.action || t("Visit website", "Voir le site", "زيارة الموقع");
   const copy = t("Copy email", "Copier l’adresse", "نسخ البريد");
   spread.innerHTML = `
-    <div class="visual">${project ? "" : illustration(page)}</div>
+    <div class="visual">${illustration(page)}</div>
     <div class="copy">
       ${page.date ? `<strong dir="auto">${page.date}</strong>` : ""}
-      ${project ? `<p class="project-category">${page.category}</p>` : ""}
       <h3>${page.title}</h3>
       <p>${page.text}</p>
       ${page.note ? `<p>${page.note}</p>` : ""}
       ${page.tags ? `<ul dir="ltr">${page.tags.map(tag => `<li>${tag}</li>`).join("")}</ul>` : ""}
-      ${page.link ? `<a class="action" href="${page.link}" target="_blank" rel="noopener">${action} ${icon("ArrowUpRight")}</a>` : ""}
+      ${pageLink(page)}
       ${id === "contact" ? `
         <a href="mailto:${email}" class="email" dir="ltr">${email}</a>
         <button class="action copy-email">${icon("Copy")} ${copy}</button>
         <a class="action" href="${github}">${icon("Github")} GitHub</a>` : ""}
     </div>`;
-  if (project) projectPhotos(page);
   if (id === "data") mountPlot(find(".visual"));
   if (id === "contact") find(".copy-email").addEventListener("click", copyEmail);
   find(".pager").hidden = chapter.length < 2;
@@ -215,8 +217,8 @@ function openBook(trigger) {
   dialog.style.setProperty("--from-x", bounds.left + bounds.width / 2 - innerWidth / 2 + "px");
   dialog.style.setProperty("--from-y", bounds.top + bounds.height / 2 - innerHeight / 2 + "px");
   dialog.style.setProperty("--cover", getComputedStyle(trigger).getPropertyValue("--cover"));
-  delete dialog.dataset.cover;
   dialog.dataset.open = id;
+  spread.setAttribute("aria-live", id === "projects" ? "off" : "polite");
   find("#book-name").textContent = title.textContent;
   chapter = pages()[id];
   pageIndex = 0;
@@ -227,7 +229,7 @@ function openBook(trigger) {
 }
 
 function turn(step) {
-  if (pageIndex < 0 || chapter.length < 2) return;
+  if (dialog.dataset.open === "projects" || chapter.length < 2) return;
   const turningFromPage = spread.contains(document.activeElement);
   pageIndex = (pageIndex + step + chapter.length) % chapter.length;
   renderPage();
@@ -244,7 +246,6 @@ function turn(step) {
 
 find(".prev").addEventListener("click", () => turn(-1));
 find(".next").addEventListener("click", () => turn(1));
-projectIndex.addEventListener("click", () => renderProjectCollection(pageIndex));
 find(".close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
@@ -254,12 +255,17 @@ dialog.addEventListener("close", () => {
   spread.replaceChildren();
   chime(392);
 });
+function arrowStep(event) {
+  if (event.altKey || event.metaKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return 0;
+  return (event.key === "ArrowRight") === (document.dir === "ltr") ? 1 : -1;
+}
+
 dialog.addEventListener("keydown", event => {
-  if (pageIndex < 0 || chapter.length < 2 || event.target.closest("video,.photo-tab") || event.altKey || event.metaKey) return;
-  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-    event.preventDefault();
-    turn((event.key === "ArrowRight") === (document.dir === "ltr") ? 1 : -1);
-  }
+  if (dialog.dataset.open === "projects" || chapter.length < 2 || event.target.closest("video")) return;
+  const step = arrowStep(event);
+  if (!step) return;
+  event.preventDefault();
+  turn(step);
 });
 language.addEventListener("change", () => {
   renderShelf();

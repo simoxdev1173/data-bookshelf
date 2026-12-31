@@ -46,6 +46,16 @@ export function pages() {
         image: "work/indicators.webp",
         cover: "indicators",
         category: t("Data dashboards", "Tableaux de bord", "لوحات البيانات"),
+        technologies: ["Next.js", "React", "Tailwind CSS"],
+        photos: [
+          { image: "work/indicators-assistant.webp", label: t("AI assistant", "Assistant IA", "المساعد الذكي") },
+          { image: "work/indicators-compare.webp", label: t("Country comparison", "Comparaison par pays", "مقارنة الدول") }
+        ],
+        note: t(
+          "I helped build the dashboards. Select a year to compare countries on one chart, or open a country’s profile to explore its indicators.",
+          "J’ai participé à la création des tableaux de bord. Choisissez une année pour comparer les pays sur un graphique ou ouvrez la fiche d’un pays pour explorer ses indicateurs.",
+          "ساهمت في تطوير لوحات البيانات. اختر سنة لمقارنة الدول في رسم واحد، أو افتح صفحة دولة للاطلاع على مؤشراتها."
+        ),
         title: t("Industrial Indicators", "Indicateurs industriels", "المؤشرات الصناعية"),
         text: t(
           "How does inflation in Qatar compare with the UAE? On AIDSMO’s industrial indicators platform, researchers can compare countries, explore charts and ask follow-up questions in Arabic.",
@@ -58,10 +68,16 @@ export function pages() {
         image: "work/minerals.webp",
         cover: "minerals",
         category: t("Maps & markets", "Cartes et marchés", "الخرائط والأسواق"),
-        detail: {
-          image: "work/minerals-prices.webp",
-          label: t("Price charts", "Cours des minéraux", "رسوم الأسعار")
-        },
+        technologies: ["React", "JavaScript", "Apache ECharts"],
+        photos: [
+          { image: "work/minerals-prices.webp", label: t("Price charts", "Cours des minéraux", "رسوم الأسعار") },
+          { image: "work/minerals-catalogue.webp", label: t("Mineral resources", "Ressources minérales", "الموارد المعدنية") }
+        ],
+        note: t(
+          "The aluminium chart shows how prices moved over a month, a quarter or a year. Switch between a line, bars and a shaded area to read the same series in different ways.",
+          "Le graphique de l’aluminium retrace les cours sur un mois, un trimestre ou un an. On peut afficher la même série en courbe, en barres ou en aires.",
+          "يعرض الرسم تغيّر سعر الألمنيوم خلال شهر أو ثلاثة أشهر أو سنة. ويمكن استعراض البيانات نفسها على شكل خط أو أعمدة أو مساحات مظللة."
+        ),
         title: t("Future Minerals", "Minéraux d’avenir", "معادن المستقبل"),
         text: t(
           "The Arab Platform for Future Minerals combines a regional map with price charts. Investors can locate a resource and check how its market price has changed.",
@@ -74,10 +90,16 @@ export function pages() {
         image: "work/library.webp",
         cover: "library",
         category: t("Search & discovery", "Recherche documentaire", "البحث والاكتشاف"),
-        detail: {
-          image: "work/library-catalogue.webp",
-          label: t("Catalogue", "Catalogue", "الفهرس")
-        },
+        technologies: ["Next.js", "React", "Tailwind CSS"],
+        photos: [
+          { image: "work/library-catalogue.webp", label: t("Catalogue", "Catalogue", "الفهرس") },
+          { image: "work/library-search.webp", label: t("Advanced search", "Recherche avancée", "البحث المتقدم") }
+        ],
+        note: t(
+          "Readers can search by title, author or topic, then narrow the results by publication year and content type.",
+          "Les lecteurs peuvent chercher un titre, un auteur ou un sujet, puis filtrer les résultats par année et type de publication.",
+          "يمكن البحث بالعنوان أو المؤلف أو الموضوع، ثم تصفية النتائج حسب سنة النشر ونوع المحتوى."
+        ),
         title: t("Smart Digital Library", "Bibliothèque numérique", "المكتبة الرقمية الذكية"),
         text: t(
           "A searchable collection of AIDSMO publications. Readers can browse by subject or jump straight to a specific study on industry, mining or standards.",
@@ -90,10 +112,16 @@ export function pages() {
         image: "work/aimtci.webp",
         cover: "training",
         category: t("Training & education", "Formation", "التدريب والتعليم"),
-        detail: {
-          image: "work/aimtci-courses.webp",
-          label: t("Course listings", "Liste des cours", "قائمة الدورات")
-        },
+        technologies: ["JavaScript", "Tailwind CSS", "Axios"],
+        photos: [
+          { image: "work/aimtci-courses.webp", label: t("Courses", "Cours", "الدورات") },
+          { image: "work/aimtci-programs.webp", label: t("Programs", "Programmes", "البرامج") }
+        ],
+        note: t(
+          "Each course card shows the subject, delivery format, number of lessons and total hours, so visitors can compare the time commitment before enrolling.",
+          "Chaque fiche indique le thème, la modalité, le nombre de leçons et la durée totale pour comparer les formations avant de s’inscrire.",
+          "توضح بطاقة كل دورة المجال وطريقة الحضور وعدد الدروس ومجموع الساعات، ليتمكن الزائر من مقارنة المدة المطلوبة قبل التسجيل."
+        ),
         title: t("AIMTCI Training Portal", "Formations AIMTCI", "بوابة تدريب AIMTCI"),
         text: t(
           "A catalogue of courses, diplomas and expert profiles for the Arab Institute for Industrial and Mining Training and Consulting.",
@@ -106,6 +134,16 @@ export function pages() {
         image: "work/balegh.webp",
         cover: "balegh",
         category: t("Civic technology", "Technologie citoyenne", "التقنية المدنية"),
+        technologies: ["JavaScript", "React", "Leaflet", "Python", "SQLite"],
+        photos: [
+          { image: "work/balegh-reports.webp", label: t("Reports", "Signalements", "البلاغات") },
+          { image: "work/balegh-forum.webp", label: t("Community", "Communauté", "المجتمع") }
+        ],
+        note: t(
+          "I paired a custom map of Morocco with street maps from OpenStreetMap. Neighbors can zoom in to locate a report or start a discussion in the community forum.",
+          "J’ai associé une carte personnalisée du Maroc aux plans de rues OpenStreetMap. Les habitants peuvent zoomer pour localiser un signalement ou lancer une discussion sur le forum.",
+          "جمعت بين خريطة مخصّصة للمغرب وخرائط الشوارع من OpenStreetMap. يمكن للسكان تكبير الخريطة لتحديد موقع بلاغ أو فتح نقاش في المنتدى."
+        ),
         title: t("Balegh", "Balegh", "بلّغ"),
         text: t(
           "I built a map for residents across Morocco to report a damaged road or a broken streetlight. Neighbors discuss the issue and verify it with two independent confirmations.",
