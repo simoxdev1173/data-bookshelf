@@ -307,56 +307,6 @@ article:focus-visible { outline-offset: -3px; }
   font-weight: 800;
 }
 .action:hover { background: var(--gold); }
-dialog[data-open="recruiter"] { width: min(550px, 88vw); }
-dialog[data-open="recruiter"] .binding { background: var(--paper); }
-dialog[data-open="recruiter"] article {
-  display: block;
-  padding: 0 clamp(14px, 4vw, 28px) 28px;
-}
-.recruiter-card {
-  padding: clamp(12px, 4vw, 25px);
-  background: repeating-linear-gradient(transparent 0 23px, #a7764233 23px 24px), #ffecbb;
-  border: 1px solid #a87840;
-  border-radius: 6px;
-  box-shadow: 3px 4px #d8b370, 4px 6px 10px #5c361933;
-}
-.card-identity { display: flex; align-items: center; gap: clamp(10px, 3vw, 18px); }
-.card-identity img {
-  width: clamp(52px, 15vw, 84px);
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 16%;
-  background: #b6dfd1;
-  border-radius: 4px;
-  border: 1px solid #738f81;
-}
-.card-identity h3 {
-  font: 400 clamp(18px, 4vw, 27px)/1.18 var(--serif);
-  text-wrap: balance;
-}
-.card-identity h3:lang(ar) { font-family: system-ui, sans-serif; font-weight: 850; }
-.card-identity p { margin-block-start: 4px; line-height: 1.3; }
-.recruiter-card h4 { margin: 18px 0 6px; font-size: .94rem; }
-.card-projects { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.card-projects a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
-  padding: 5px 10px;
-  background: #fff8e5;
-  border: 1px solid #bb9862;
-  border-radius: 4px;
-  line-height: 1.25;
-}
-.card-projects a:hover { background: #fffdf5; }
-.card-projects svg { flex: none; }
-.card-projects small { display: block; }
-.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 14px; }
-.card-actions .action { margin: 0 0 3px; font-size: .88rem; padding-inline: 10px; }
-.card-actions .action:first-child { background: var(--gold); }
-.card-actions .action:hover { background: #ffdc82; }
 dialog:is([data-open="certificates"], [data-open="ai"]) article {
   display: block;
   padding: 0 4% 32px;

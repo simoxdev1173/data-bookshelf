@@ -74,6 +74,14 @@ svg {
 }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p { margin: 0; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
 header, footer, .tools, .brand, .place, .language, .download, .round {
   display: flex;
   align-items: center;
@@ -128,14 +136,14 @@ header, footer {
 }
 .place:dir(rtl) time { border-width: 0; padding: 0; }
 main {
-  width: min(91%, 1460px, max(680px, 134svh));
+  width: min(91%, 1460px, max(680px, 118svh));
   margin: auto;
   padding-block: 1vh 0;
   text-align: center;
 }
 .intro { position: relative; z-index: 1; }
 h1 {
-  font: 400 clamp(44px, min(5.6vw, 9vh), 90px)/1.2 var(--serif);
+  font: 400 clamp(38px, min(5.2vw, 8vh), 82px)/1.2 var(--serif);
   letter-spacing: -.033em;
 }
 h1 span { position: relative; display: inline-block; }
@@ -155,10 +163,12 @@ h1 span::after {
   height: .07em;
 }
 .intro p {
-  font-size: clamp(17px, 1.55vw, 26px);
-  font-weight: 600;
-  letter-spacing: -.02em;
-  margin-top: .9em;
+  max-width: 700px;
+  margin: 1.1em auto 0;
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-weight: 550;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 :lang(ar):is(h1, .brand, .envelope span) {
   font-family: sans-serif;
@@ -168,7 +178,7 @@ h1 span::after {
 .scene {
   position: relative;
   container-type: inline-size;
-  margin: clamp(25px, 4.5vh, 76px) auto 0;
+  margin: 8% auto 0;
 }
 .row { position: relative; height: 42cqw; }
 .last { display: contents; }
@@ -228,6 +238,26 @@ h1 span::after {
   filter: drop-shadow(.16cqw .38cqw .12cqw #6e361945);
 }
 .plant { left: 1%; width: 14.6%; transform-origin: 50% 100%; }
+.plant img { transition: transform .55s ease .75s; transform-origin: center bottom; }
+.plant.watered img { transform: scale(1.055); }
+.flower {
+  position: absolute;
+  top: -5%;
+  left: 51%;
+  width: 23%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 50% 50%, #d7763f 0 16%, transparent 17%),
+    radial-gradient(circle at 50% 18%, #ffdf6c 0 19%, transparent 20%),
+    radial-gradient(circle at 84% 42%, #ffdf6c 0 19%, transparent 20%),
+    radial-gradient(circle at 70% 82%, #ffdf6c 0 19%, transparent 20%),
+    radial-gradient(circle at 28% 82%, #ffdf6c 0 19%, transparent 20%),
+    radial-gradient(circle at 16% 42%, #ffdf6c 0 19%, transparent 20%);
+  filter: drop-shadow(1px 2px 1px #73411e5c);
+  transform: scale(0);
+  transition: transform .55s cubic-bezier(.18,.9,.3,1.35) .85s;
+}
+.watered .flower { transform: scale(1); }
 .robot { width: 7.7%; left: 13%; animation: hello 6s ease-in-out infinite; }
 .robot:hover { animation-play-state: paused; scale: 1.09; }
 .robot, .envelope { transition: scale .25s; }
@@ -317,29 +347,47 @@ h1 span::after {
 }
 .wall-postcard img { width: 100%; aspect-ratio: 1.85; object-fit: cover; object-position: center 64%; }
 .wall-postcard figcaption { padding-block-end: .16em; }
-.library-card {
+.water-can {
+  --fall: 6cqw;
   position: absolute;
-  z-index: 2;
-  top: 10%;
-  left: 2%;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: .4cqw;
-  width: 16%;
+  z-index: 3;
+  top: 13%;
+  left: .5%;
+  width: 11.5%;
   min-height: 44px;
-  padding: .9cqw .4cqw;
-  font: 700 clamp(15px, 2.1cqw, 33px)/1 Caveat, cursive;
-  background: repeating-linear-gradient(transparent 0 11px, #b8895328 11px 12px), #ffe7a5;
-  border: 1px solid #a87840;
-  border-radius: 4px;
-  box-shadow: 1px 2px #fff3cf, 2px 5px 9px #73411e37;
-  rotate: -8deg;
-  transition: transform .22s;
+  filter: drop-shadow(.2cqw .4cqw .18cqw #73503955);
 }
-.library-card svg { width: clamp(15px, 2.1cqw, 29px); height: auto; }
-.library-card:is(:hover, :focus-visible) { transform: translateY(-4px) rotate(4deg); }
-.library-card:lang(ar) { font: 800 clamp(12px, 1.52cqw, 24px)/1.2 system-ui, sans-serif; }
+.water-can img {
+  width: 100%;
+  height: auto;
+  transition: transform .2s ease;
+}
+.water-can:is(:hover, :focus-visible) img { transform: translateY(-3px) rotate(6deg); }
+.water-drop {
+  position: absolute;
+  top: 84%;
+  left: 86%;
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 60% 0 60% 60%;
+  background: #4db7f7;
+  border: 1px solid #205e92;
+  opacity: 0;
+  pointer-events: none;
+}
+.water-can.pouring img { animation: pour-can 1.6s ease-in-out; }
+.pouring .water-drop { animation: water-fall .55s .38s ease-in both; }
+.pouring .water-drop:nth-of-type(2) { animation-delay: .56s; left: 89%; }
+.pouring .water-drop:nth-of-type(3) { animation-delay: .74s; }
+@keyframes pour-can {
+  0%,100% { transform: rotate(0); }
+  24%,76% { transform: rotate(54deg); }
+}
+@keyframes water-fall {
+  0% { opacity: 0; transform: rotate(-45deg); }
+  15%,85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-1cqw, var(--fall)) rotate(-45deg); }
+}
 .books {
   --u: 1cqw;
   display: flex;
@@ -355,7 +403,6 @@ h1 span::after {
 [data-book="skills"] { --w: 6.5; --h: 24.6; --cover: #68d7cd; }
 [data-book="education"] { --w: 6.8; --h: 27; --cover: #ffa55e; }
 [data-book="contact"] { --cover: #ff8879; }
-[data-book="recruiter"] { --cover: #ffe7a5; }
 .book {
   position: relative;
   width: calc(var(--u) * var(--w));
@@ -439,9 +486,8 @@ h1 span::after {
 @media (max-width: 740px) {
   main { width: min(94%, 520px); padding-block: 18px 10px; }
   h1 { font-size: clamp(34px, 7.5vw, 47px); }
-  .intro p { font-size: clamp(14px, 3.6vw, 18px); }
-  .brand { max-width: 9em; font-size: 14px; gap: 6px; }
-  .brand img { width: 34px; }
+  .intro p { font-size: clamp(14px, 3.5vw, 18px); }
+  .brand { max-width: 11em; font-size: 14px; }
   header, footer { padding: 14px 4vw; }
   .tools { gap: 9px; }
   .language, .download, .round { height: 44px; font-size: 14px; }
@@ -463,7 +509,7 @@ h1 span::after {
   .last .books { left: 7%; }
   .plant { width: 22%; left: 0; }
   .robot { width: 15%; left: 83%; }
-  .library-card { top: 12%; width: 19%; padding: 1cqw; }
+  .water-can { top: 21%; width: 18%; --fall: 15cqw; }
   .wall-notes {
     position: relative;
     inset: auto;
@@ -500,4 +546,5 @@ h1 span::after {
     transition: none !important;
     animation: none !important;
   }
+  .pouring .water-drop { display: none; }
 }

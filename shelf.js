@@ -39,12 +39,17 @@ function renderShelf() {
   const arabic = language.value === "ar";
   document.documentElement.lang = language.value;
   document.documentElement.dir = arabic ? "rtl" : "ltr";
-  find(".brand span").textContent = t("Mohammed El Attar", "Mohammed El Attar", "محمد العطار");
+  find(".brand span").textContent = t("Mohammed’s portfolio", "Le portfolio de Mohammed", "معرض أعمال محمد");
   find(".download span").textContent = t("Download CV", "Télécharger le CV", "تحميل السيرة");
-  find("h1").innerHTML = t("Mohammed’s <span>Bookshelf</span>", "La <span>bibliothèque</span> de Mohammed", "<span>مكتبة</span> محمد");
-  document.title = find("h1").textContent + " · Mohammed El Attar";
-  find(".intro p").textContent = t("Full-stack Developer · Big Data & AI", "Développeur full-stack · Big Data et IA", "مطوّر ويب متكامل · البيانات الضخمة والذكاء الاصطناعي");
-  find(".library-card span").textContent = t("Library card", "Carte de bibliothèque", "بطاقة المكتبة");
+  find("h1").innerHTML = t("Developer. <span>Big Data & AI.</span>", "Développeur. <span>Big Data & IA.</span>", "مطوّر. <span>بيانات ضخمة وذكاء اصطناعي.</span>");
+  document.title = find(".brand").textContent + " · Mohammed El Attar";
+  find(".intro p").textContent = t(
+    "I build web apps, dashboards and Arabic AI assistants. I love making data useful, whether it helps someone compare mineral prices or flag a problem on their street.",
+    "Je crée des applications web, des tableaux de bord et des assistants IA en arabe. J’aime rendre les données utiles, que ce soit pour comparer les prix des minerais ou signaler un problème dans sa rue.",
+    "أطوّر تطبيقات ويب ولوحات بيانات ومساعدات ذكية باللغة العربية. أحبّ أن أرى الناس يستفيدون من البيانات، سواء لمقارنة أسعار المعادن أو للإبلاغ عن مشكلة في حيّهم."
+  );
+  find(".water-can").setAttribute("aria-label", t("Water the plant", "Arroser la plante", "اسقِ النبتة"));
+  find(".plant-status").textContent = "";
   find(".envelope span").textContent = t("Contact me", "Contact", "راسلني");
   find(".wall-postcard figcaption").textContent = t("Greetings from Rabat", "Le bonjour de Rabat", "تحية من الرباط");
   find(".wall-portrait span").textContent = t("Hi, I’m Mohammed!", "Moi, c’est Mohammed !", "مرحباً، أنا محمد!");
@@ -79,6 +84,24 @@ find(".scene").addEventListener("click", event => {
   const trigger = event.target.closest("button[data-book]");
   if (trigger) openBook(trigger);
 });
+
+const wateringCan = find(".water-can");
+wateringCan.addEventListener("click", () => {
+  if (wateringCan.classList.contains("pouring")) return;
+  const plant = find(".plant");
+  const firstDrink = !plant.classList.contains("watered");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    wateringCan.classList.add("pouring");
+  }
+  plant.classList.add("watered");
+  chime(740);
+  find(".plant-status").textContent = firstDrink
+    ? t("The plant bloomed!", "La plante a fleuri !", "أزهرت النبتة!")
+    : t("The plant got another drink!", "La plante a encore été arrosée !", "سُقيت النبتة مرة أخرى!");
+});
+for (const event of ["animationend", "animationcancel"]) {
+  wateringCan.querySelector("img").addEventListener(event, () => wateringCan.classList.remove("pouring"));
+}
 
 function illustration(page) {
   if (page.logo) return `<img class="logo" src="assets/work/${page.logo}" alt="">`;
@@ -163,35 +186,6 @@ function renderProjectCollection({ projects }) {
       adjacent.querySelector("summary").focus();
     });
   });
-}
-
-function renderRecruiterCard({ projects }) {
-  const download = find(".download");
-  const featured = projects.filter(({ cover }) => cover === "indicators" || cover === "balegh");
-  spread.innerHTML = `
-    <div class="recruiter-card">
-      <div class="card-identity">
-        <img src="assets/work/mohammed.webp" alt="">
-        <div>
-          <h3>${find(".brand span").textContent}</h3>
-          <p>${find(".intro p").textContent}</p>
-        </div>
-      </div>
-      <h4>${t("Featured projects", "Projets sélectionnés", "مشاريع مختارة")}</h4>
-      <ul class="card-projects" role="list">
-        ${featured.map(project => `
-          <li>
-            <a href="${project.link}" target="_blank" rel="noopener">
-              <span><strong>${project.title}</strong><small>${project.category}</small></span>
-              ${icon("ArrowUpRight")}
-            </a>
-          </li>`).join("")}
-      </ul>
-      <div class="card-actions">
-        <a class="action" href="${download.getAttribute("href")}" download="${download.download}">${download.innerHTML}</a>
-        <a class="action" href="mailto:${email}">${t("Get in touch", "Écrivez-moi", "تواصل معي")}</a>
-      </div>
-    </div>`;
 }
 
 function renderCertificates({ certificates }) {
@@ -279,11 +273,10 @@ async function copyEmail(event) {
 
 function openBook(trigger) {
   const id = trigger.dataset.book;
-  const title = find(`.book[data-book="${id}"] .title`) ?? trigger.querySelector("span");
+  const title = id === "contact" ? find(".envelope span") : find(`.book[data-book="${id}"] .title`);
   const content = pages();
   const renderCollection = {
     projects: renderProjectCollection,
-    recruiter: renderRecruiterCard,
     certificates: renderCertificates,
     ai: renderAiLab
   }[id];
