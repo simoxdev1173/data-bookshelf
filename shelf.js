@@ -188,28 +188,18 @@ function renderProjectCollection({ projects }) {
 }
 
 function renderCertificates({ certificates }) {
-  const placeholder = t("Certificate placeholder", "Certificat à ajouter", "نموذج مؤقت للشهادة");
   spread.innerHTML = `
     <ul class="book-spread" role="list">
-      ${certificates.map(certificate => {
-        const { issuer, title, text, link, action } = certificate;
-        const details = `
-          <p class="certificate-issuer" dir="ltr" lang="en">${issuer}</p>
-          <h3>${title}</h3>
-          <p>${text}</p>`;
-        const content = link ? `
+      ${certificates.map(({ issuer, image, title, text, link, action }) => `
+        <li class="certificate">
           <a class="certificate-link" href="${link}" target="_blank" rel="noopener">
-            ${illustration(certificate)}
-            ${details}
+            <img src="assets/${image}" alt="" width="2112" height="1632">
+            <p class="certificate-issuer" dir="ltr" lang="en">${issuer}</p>
+            <h3>${title}</h3>
+            <p>${text}</p>
             <span class="action">${action} ${icon("ArrowUpRight")}</span>
-          </a>` : `
-          <div class="certificate-placeholder">
-            ${illustration(certificate)}
-            <span>${placeholder}</span>
-          </div>
-          ${details}`;
-        return `<li class="certificate">${content}</li>`;
-      }).join("")}
+          </a>
+        </li>`).join("")}
     </ul>`;
 }
 

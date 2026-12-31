@@ -331,31 +331,21 @@ dialog:is([data-open="certificates"], [data-open="ai"]) article {
 .certificate:nth-child(2) {
   --certificate-paper: #f6e6ff;
   --certificate-line: #9978a7;
-  align-self: start;
 }
-.certificate-link { display: block; }
+.certificate-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.certificate-link h3 { flex-grow: 1; }
 .certificate-link img {
   width: 100%;
+  height: auto;
   max-height: 30vh;
-  aspect-ratio: 22 / 17;
   object-fit: contain;
 }
-.certificate-link .action { margin-top: 12px; }
+.certificate-link .action { align-self: flex-start; margin-top: 12px; }
 .certificate-link:is(:hover, :focus-visible) .action { background: var(--gold); }
-.certificate-placeholder {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: .5rem;
-  min-height: clamp(86px, 14vw, 144px);
-  padding: 10px;
-  border: 1px dashed var(--certificate-line);
-  background: var(--certificate-paper);
-  font-size: .88rem;
-  font-weight: 800;
-  text-align: center;
-}
-.certificate-placeholder svg { width: 29px; height: 29px; }
 .certificate-issuer {
   margin-block-start: 14px;
   font-size: .82rem;
