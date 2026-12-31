@@ -104,9 +104,15 @@ function renderProjectCollection(focusIndex) {
       ${chapter.map((project, index) => `
         <li>
           <button class="project-cover" data-cover="${project.cover}" data-page="${index}">
-            <span class="cover-title">${project.title}</span>
-            <img src="assets/art/cover-${project.cover}.webp" alt="">
-            <span class="cover-category">${project.category}</span>
+            <img class="cover-preview" src="assets/${project.image}" alt="">
+            <span class="cover-caption">
+              <img class="cover-sticker" src="assets/art/cover-${project.cover}.webp" alt="">
+              <span>
+                <span class="cover-title">${project.title}</span>
+                <span class="cover-category">${project.category}</span>
+              </span>
+              ${icon("ChevronRight")}
+            </span>
           </button>
         </li>`).join("")}
     </ul>`;

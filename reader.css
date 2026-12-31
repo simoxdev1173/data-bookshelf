@@ -56,73 +56,116 @@ dialog[open] .binding { animation: open-book .42s cubic-bezier(.2,.8,.25,1) both
 [data-cover="training"] { --project-cover: #f9db8e; }
 [data-cover="balegh"] { --project-cover: #b5d7f4; }
 dialog[data-view="collection"] .binding {
-  background: radial-gradient(ellipse at top, #fffdf5, #f7e9ca);
+  background:
+    radial-gradient(#95754838 1px, transparent 1px) center / 18px 18px,
+    var(--paper);
 }
-dialog[data-view="collection"] article { display: block; padding: 12px clamp(20px, 3vw, 40px) 32px; }
+dialog[data-view="collection"] article {
+  display: block;
+  padding: 24px clamp(18px, 4vw, 48px) 40px;
+  scrollbar-color: #a9704c transparent;
+  scrollbar-width: thin;
+  scroll-padding-block: 24px;
+}
 .project-covers {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(13px, 2vw, 26px);
-  margin: 0;
-  padding: 5px 5px 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 11%;
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.project-covers li { display: flex; min-width: 0; }
 .project-cover {
   position: relative;
-  display: grid;
-  align-content: space-between;
-  justify-items: center;
-  gap: 9px;
   width: 100%;
-  padding: 17px 10px 14px 16px;
-  border: 1px solid var(--ink);
-  border-radius: 4px 8px 7px 4px;
-  background: linear-gradient(90deg,#512b2538,transparent 14px), var(--project-cover);
-  box-shadow: inset 2px 0 #ffffff79, 3px 3px #fff9ed, 4px 4px var(--ink),
-    6px 7px var(--project-cover), 7px 8px var(--ink), 8px 12px 12px #64432638;
-  transition: transform .24s ease, box-shadow .24s ease;
+  padding: clamp(8px, 1vw, 13px);
+  border-radius: 4px;
+  border: 1px solid #573e2e6b;
+  background: linear-gradient(125deg, #ffffff5c, transparent), var(--project-cover);
+  box-shadow: 0 2px 2px #63381a30, 3px 7px 11px -4px #5e3e2961, inset 0 1px #ffffffaf;
+  rotate: -1.6deg;
+  transition: rotate .2s, transform .2s, box-shadow .2s;
 }
+.project-covers li:nth-child(even) .project-cover { rotate: 1.7deg; }
+.project-covers li:nth-child(3n) .project-cover { rotate: 1deg; }
+.project-covers li:nth-child(4n) .project-cover { rotate: -1deg; }
 .project-cover::before {
   content: "";
   position: absolute;
-  inset: 7px 6px 7px 11px;
-  border: 1px solid #49342157;
-  border-radius: 2px 5px 5px 2px;
-  pointer-events: none;
+  top: -13px;
+  left: 34%;
+  width: 32%;
+  height: 26px;
+  background: repeating-linear-gradient(115deg, #fff7de63 0 5px, transparent 5px 10px), #edc06ad9;
+  clip-path: polygon(0 0,100% 0,98% 28%,100% 52%,98% 73%,100% 100%,0 100%,2% 72%,0 42%,2% 22%);
+  rotate: -3deg;
 }
-.project-cover:dir(rtl) {
-  box-shadow: inset -2px 0 #ffffff79, -3px 3px #fff9ed, -4px 4px var(--ink),
-    -6px 7px var(--project-cover), -7px 8px var(--ink), -8px 12px 12px #64432638;
-  background: linear-gradient(270deg,#512b2538,transparent 14px), var(--project-cover);
-  padding-inline: 16px 10px;
+.project-covers li:nth-child(even) .project-cover::before { rotate: 3deg; }
+.project-covers li .project-cover:is(:hover, :focus-visible) {
+  rotate: 0deg;
+  transform: translateY(-4px);
+  box-shadow: 2px 10px 16px -5px #5e3e2970;
 }
-.project-cover:dir(rtl)::before { inset-inline: 11px 6px; }
-.project-cover:is(:hover,:focus-visible) { transform: translateY(-5px) rotate(-1deg); }
-.cover-title {
+.cover-preview {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border: 3px solid #fffef9;
+  box-shadow: 0 1px 3px #5e3e2954;
+}
+.cover-caption {
   display: grid;
-  min-height: 2.4em;
+  grid-template-columns: 17% 1fr auto;
   align-items: center;
-  font: 400 clamp(16px, 1.65vw, 24px)/1.12 var(--serif);
-  text-wrap: balance;
+  gap: 3%;
+  text-align: start;
+  margin-top: 12px;
+}
+.cover-sticker {
+  width: 100%;
+  margin-top: -22%;
+  background: white;
+  border: 4px solid white;
+  border-radius: 50%;
+  box-shadow: 1px 2px 3px #593c2261;
+  rotate: -9deg;
+}
+.cover-title {
+  display: block;
+  font: 400 clamp(17px, 2vw, 23px)/1.15 var(--serif);
+  letter-spacing: -.025em;
   overflow-wrap: anywhere;
 }
-.cover-title:lang(ar) { font: 800 clamp(16px, 1.65vw, 24px)/1.3 system-ui, sans-serif; }
-.project-cover img {
-  background: #fffdfa;
-  aspect-ratio: 1;
-  width: 100%;
-  object-fit: contain;
-  border: 1px solid #49342157;
-  border-radius: 47% 45% 44% 48%;
+.cover-title:lang(ar) { font-family: system-ui, sans-serif; font-weight: 800; line-height: 1.4; }
+.cover-category { display: block; font-size: .84rem; margin-top: 3px; }
+.cover-caption svg {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  background: var(--paper);
+  border: 1.5px solid;
+  border-radius: 50%;
+  box-shadow: 1px 2px var(--ink);
 }
-.cover-category {
-  min-height: 2.65em;
-  display: grid;
-  align-items: center;
-  font-size: .78rem;
-  line-height: 1.27;
-  font-weight: 800;
+.cover-caption:dir(rtl) svg { transform: scaleX(-1); }
+@media (min-width: 741px) {
+  dialog[data-view="collection"] .binding::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - 20px);
+    width: 40px;
+    pointer-events: none;
+    background:
+      linear-gradient(transparent 15px, #967a62 15px, #fffaf4 17px, #a18a71 19px, #634732 21px, transparent 21px) center top / 32px 38px repeat-y,
+      radial-gradient(circle at 6px 18px, #533c2a 5px, transparent 6px) left top / 100% 38px repeat-y,
+      radial-gradient(circle at 34px 18px, #533c2a 5px, transparent 6px) left top / 100% 38px repeat-y,
+      linear-gradient(90deg, transparent, #93582520 44%, #56341b66 50%, #93582520 56%, transparent);
+  }
+}
+@media (max-width: 740px) {
+  .project-covers { grid-template-columns: minmax(0, 1fr); gap: 42px; max-width: 440px; margin-inline: auto; }
+  .cover-caption svg { width: 26px; height: 26px; padding: 3px; }
 }
 .project-photo {
   position: relative;
@@ -165,12 +208,6 @@ dialog[data-view="project"] .visual { align-content: center; gap: 13px; }
   font-weight: 750;
 }
 .photo-tab:is(:hover,[aria-pressed="true"]) { background: var(--project-cover); border-color: var(--ink); }
-@media (max-width: 730px) {
-  .project-covers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 480px) {
-  .project-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 .pager { justify-content: center; padding-top: 0; }
 .pager[hidden] { display: none; }
 .pager span {
