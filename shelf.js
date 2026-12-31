@@ -86,7 +86,7 @@ find(".scene").addEventListener("click", event => {
 function illustration(page) {
   if (page.video) return `<video controls playsinline preload="none" poster="assets/work/${page.video}.webp"
     aria-label="${page.title}" src="assets/work/${page.video}.mp4"></video>`;
-  if (page.logo) return `<img class="logo" src="assets/work/${page.logo}.png" alt="">`;
+  if (page.logo) return `<img class="logo" src="assets/work/${page.logo}" alt="">`;
   if (page.image) return `<img src="assets/${page.image}" alt="">`;
   if (page.icon) return icon(page.icon);
   return "";

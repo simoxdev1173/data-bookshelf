@@ -200,7 +200,15 @@ article {
 .visual > img, .visual video { max-height: 43vh; object-fit: contain; }
 .visual > svg { width: 55%; height: auto; stroke-width: 1.4; }
 .visual .logo { width: min(50%, 164px); background: white; padding: 10px; border-radius: 12px; }
-dialog[data-open="experience"] img[src*="work/"], video {
+dialog[data-open="experience"] .logo {
+  width: min(72%, 268px, 36vh);
+  aspect-ratio: 1;
+  padding: clamp(14px, 2vw, 26px);
+  border: 1px solid #b9a283;
+  border-radius: 5px;
+  box-shadow: 4px 5px var(--cover), 6px 8px 14px #69411b26;
+}
+video {
   max-width: 100%;
   border-radius: 7px;
   border: var(--outline);
@@ -260,6 +268,7 @@ output { font-weight: 800; }
   .visual, .copy { padding: 0 6%; min-height: auto; }
   .visual { margin-bottom: 20px; }
   .visual > img, .visual > svg { max-height: 25vh; }
+  dialog[data-open="experience"] .logo { width: min(67%, 210px, 25vh); }
   .copy h3 { font-size: 26px; }
   .copy p { margin-top: 10px; }
   .plot { max-width: 336px; margin: auto; }

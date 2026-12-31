@@ -151,7 +151,7 @@ export function pages() {
     ],
     experience: [
       {
-        image: "work/library-search.webp",
+        logo: "aidsmo.png",
         title: "AIDSMO",
         date: t("Oct 2025 – Present", "Oct. 2025 – Aujourd’hui", "أكتوبر ٢٠٢٥ – الآن"),
         text: t(
@@ -161,8 +161,8 @@ export function pages() {
         )
       },
       {
-        image: "art/bot.webp",
-        title: "Creative Agent LLC",
+        logo: "creative-agent.jpg",
+        title: "Creative AIgent LLC",
         date: t("Mar – Apr 2025", "Mars – avril 2025", "مارس – أبريل ٢٠٢٥"),
         text: t(
           "During a remote full-stack internship, I worked on an AI web app that helps job seekers improve their professional profiles and search for roles.",
@@ -187,19 +187,19 @@ export function pages() {
     ],
     education: [
       {
-        logo: "est-sale",
+        logo: "est-sale.png",
         date: "2026 – 2027",
         title: t("Big Data & AI", "Big Data et IA", "البيانات الضخمة والذكاء الاصطناعي"),
         text: t("Bachelor’s degree in progress at EST Salé.", "Bachelor en cours à l’École supérieure de technologie de Salé.", "أتابع دراسة البكالوريوس بالمدرسة العليا للتكنولوجيا بسلا.")
       },
       {
-        logo: "ofppt",
+        logo: "ofppt.png",
         date: "2023 – 2025",
         title: t("Full-stack development", "Développement full-stack", "تطوير الويب المتكامل"),
         text: t("Specialized Technician Diploma (Bac+2) · ISTA NTIC Rabat, OFPPT", "Diplôme de technicien spécialisé (Bac+2) · ISTA NTIC Rabat, OFPPT", "دبلوم تقني متخصص · معهد ISTA NTIC بالرباط، OFPPT")
       },
       {
-        logo: "flsh-rabat",
+        logo: "flsh-rabat.png",
         date: "2021 – 2023",
         title: t("English studies", "Études anglaises", "الدراسات الإنجليزية"),
         text: t("Faculty of Letters and Human Sciences · Mohammed V University, Rabat", "Faculté des lettres et des sciences humaines · Université Mohammed V de Rabat", "كلية الآداب والعلوم الإنسانية · جامعة محمد الخامس بالرباط")
